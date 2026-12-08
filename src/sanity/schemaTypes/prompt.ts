@@ -3,6 +3,7 @@ import { cardImageField, cardImageMetaField } from "./cardImage";
 import { diagramsField } from "./processDiagram";
 import { diagramPlacements } from "./diagramPlacements";
 import { engineeringAreasField } from "./engineeringArea";
+import { seoDescriptionField, seoTitleField } from "./seoFields";
 
 // PRD §67, categories from §26.
 const difficulties = ["Beginner", "Intermediate", "Advanced"];
@@ -65,6 +66,8 @@ export default defineType({
       description: "Same unified Related Content model every other content type uses (see tool.ts) — widened from project|tool only, so a prompt can link to the experiment or automation it actually came from.",
       of: [{ type: "reference", to: [{ type: "project" }, { type: "tool" }, { type: "prompt" }, { type: "experiment" }, { type: "automation" }, { type: "blog" }, { type: "training" }] }],
     }),
+    seoTitleField(),
+    seoDescriptionField(),
   ],
   preview: {
     select: { title: "title", subtitle: "category" },

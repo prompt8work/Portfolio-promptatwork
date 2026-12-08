@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "./paw-tokens.css";
 @import "./paw-components.css";
+@import "./hero.css";
+@import "./chrome.css";
 
 /* Luminous SaaS (design/promptatwork-redesign): every colour is a token
    from paw-tokens.css, switched by <html data-theme> (dark default, light
@@ -41,6 +43,10 @@
 }
 
 @theme {
+  /* The circuit hero's layout switch: hero: is the desktop hero (≥1241px),
+     max-hero: the phone/tablet layout (≤1240px). Context file §4 and §10. */
+  --breakpoint-hero: 77.5625rem;
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-jetbrains-mono);
 
@@ -363,17 +369,14 @@
 ::view-transition-new(.page-enter) {
   animation: motion-fade-in var(--motion-page) var(--motion-ease) both;
 }
-/* Nav and footer never move between routes. */
-::view-transition-group(site-header),
+/* The footer never moves between routes. */
 ::view-transition-group(site-footer) {
   animation: none;
   z-index: 100;
 }
-::view-transition-old(site-header),
 ::view-transition-old(site-footer) {
   display: none;
 }
-::view-transition-new(site-header),
 ::view-transition-new(site-footer) {
   animation: none;
 }

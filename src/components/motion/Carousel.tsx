@@ -104,22 +104,25 @@ export default function Carousel({
       </div>
 
       {count > 1 && (
-        <div className="flex items-center gap-2">
+        <div className="flex items-center">
           {slides.map((_, i) => (
+            // A 24px tap target (WCAG 2.5.8) around the small visible dot.
             <button
               key={i}
               type="button"
               onClick={() => go(i, i > index ? 1 : -1)}
               aria-label={`Show ${itemLabel} ${i + 1}`}
               aria-current={i === index}
-              className={`relative h-1.5 overflow-hidden rounded-full ${i === index ? "w-8" : "w-1.5"} ${dotBase}`}
+              className="h-6 min-w-6 px-1 grid place-items-center"
             >
-              {i === index && (
-                <motion.span
-                  style={{ scaleX: auto ? progress : 1 }}
-                  className="absolute inset-0 origin-left rounded-full bg-primary"
-                />
-              )}
+              <span className={`relative block h-1.5 overflow-hidden rounded-full ${i === index ? "w-8" : "w-1.5"} ${dotBase}`}>
+                {i === index && (
+                  <motion.span
+                    style={{ scaleX: auto ? progress : 1 }}
+                    className="absolute inset-0 origin-left rounded-full bg-primary"
+                  />
+                )}
+              </span>
             </button>
           ))}
         </div>

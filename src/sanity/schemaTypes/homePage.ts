@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { seoDescriptionField, seoTitleField } from "./seoFields";
 
 // Singleton (_id "home-page"): every piece of copy on the homepage. The
 // sections' data (courses, AI Lab sections, posts, videos, testimonials)
@@ -28,31 +29,39 @@ export default defineType({
   title: "Home page",
   type: "document",
   groups: [
-    { name: "hero", title: "Hero", default: true },
+    // Fields of the previous hero that the site no longer shows are hidden
+    // (hidden: true); their data is kept.
+    { name: "circuit", title: "Circuit hero", default: true },
+    { name: "hero", title: "Hero" },
     { name: "heroCard", title: "Hero card" },
     { name: "about", title: "Meet the instructor" },
     { name: "sections", title: "Section headings" },
     { name: "seo", title: "SEO" },
   ],
   fields: [
-    defineField({ name: "seoTitle", type: "string", group: "seo" }),
-    defineField({ name: "seoDescription", type: "text", rows: 3, group: "seo" }),
+    seoTitleField("seo"),
+    seoDescriptionField("seo"),
 
-    defineField({ name: "heroTag", title: "Tag", type: "string", group: "hero" }),
+    // The circuit hero (design/promptatwork-hero-redesign). The "Hero" and
+    // "Hero card" groups below hold the steps, chat and chip it reuses.
+    defineField({ name: "circuit", title: "Circuit hero", type: "circuitHero", group: "circuit" }),
+
+    defineField({ name: "heroTag", hidden: true, title: "Tag", type: "string", group: "hero" }),
     defineField({
       name: "heroIdentity",
+      hidden: true,
       title: "Identity line (the page's H1)",
       type: "string",
       description: "Name, every role and the city in plain text, for search.",
       group: "hero",
     }),
-    defineField({ name: "heroDisplayLead", title: "Display headline", type: "string", group: "hero" }),
-    defineField({ name: "heroDisplayAccent", title: "Display headline, gradient part", type: "string", group: "hero" }),
-    defineField({ name: "heroLead", title: "Lead paragraph", type: "text", rows: 3, group: "hero" }),
-    defineField({ name: "heroCtas", title: "Buttons", type: "array", of: [cta], group: "hero" }),
+    defineField({ name: "heroDisplayLead", hidden: true, title: "Display headline", type: "string", group: "hero" }),
+    defineField({ name: "heroDisplayAccent", hidden: true, title: "Display headline, gradient part", type: "string", group: "hero" }),
+    defineField({ name: "heroLead", hidden: true, title: "Lead paragraph", type: "text", rows: 3, group: "hero" }),
+    defineField({ name: "heroCtas", hidden: true, title: "Buttons", type: "array", of: [cta], group: "hero" }),
     defineField({ name: "heroPersonRole", title: "Role under your name", type: "string", group: "hero" }),
-    defineField({ name: "credentialValue", type: "string", description: 'e.g. "10+ years"', group: "hero" }),
-    defineField({ name: "credentialLabel", type: "string", group: "hero" }),
+    defineField({ name: "credentialValue", hidden: true, type: "string", description: 'e.g. "10+ years"', group: "hero" }),
+    defineField({ name: "credentialLabel", hidden: true, type: "string", group: "hero" }),
     defineField({ name: "heroChipTitle", title: "Floating chip title", type: "string", group: "hero" }),
     defineField({ name: "heroChipMeta", title: "Floating chip label", type: "string", group: "hero" }),
 

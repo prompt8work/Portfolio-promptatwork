@@ -4,6 +4,7 @@ import { diagramsField } from "./processDiagram";
 import { diagramPlacements } from "./diagramPlacements";
 import { engineeringAreasField } from "./engineeringArea";
 import { experimentStatuses } from "../../lib/content-types";
+import { seoDescriptionField, seoTitleField } from "./seoFields";
 
 // PRD §25 structure.
 export default defineType({
@@ -69,6 +70,8 @@ export default defineType({
       of: [{ type: "reference", to: [{ type: "project" }, { type: "tool" }, { type: "prompt" }, { type: "experiment" }, { type: "automation" }, { type: "blog" }, { type: "training" }] }],
     }),
     defineField({ name: "publishedAt", type: "datetime" }),
+    seoTitleField(),
+    seoDescriptionField(),
   ],
   preview: {
     select: { title: "title", subtitle: "objective" },

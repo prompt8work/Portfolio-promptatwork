@@ -27,12 +27,12 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
     apply(resolveTheme());
 
     // Follow the system setting until the visitor picks a theme themselves.
-    const media = window.matchMedia("(prefers-color-scheme: light)");
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
     const onChange = () => {
       try {
         if (localStorage.getItem(THEME_KEY)) return;
       } catch {}
-      apply(media.matches ? "light" : "dark");
+      apply(media.matches ? "dark" : "light");
     };
     media.addEventListener("change", onChange);
     return () => media.removeEventListener("change", onChange);

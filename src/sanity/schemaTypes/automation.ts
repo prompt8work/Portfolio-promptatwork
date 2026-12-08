@@ -3,6 +3,7 @@ import { cardImageField, cardImageMetaField } from "./cardImage";
 import { diagramsField } from "./processDiagram";
 import { diagramPlacements } from "./diagramPlacements";
 import { engineeringAreasField } from "./engineeringArea";
+import { seoDescriptionField, seoTitleField } from "./seoFields";
 
 // PRD §68. `steps` models the Trigger → Input → AI Processing → Decision →
 // Action → Output visualization from §27 as an ordered list of labeled
@@ -84,6 +85,8 @@ export default defineType({
       description: "Same unified Related Content model every other content type uses (see tool.ts).",
       of: [{ type: "reference", to: [{ type: "project" }, { type: "tool" }, { type: "prompt" }, { type: "experiment" }, { type: "automation" }, { type: "blog" }, { type: "training" }] }],
     }),
+    seoTitleField(),
+    seoDescriptionField(),
   ],
   preview: {
     select: { title: "title", subtitle: "description" },

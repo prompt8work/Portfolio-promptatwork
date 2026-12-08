@@ -53,7 +53,7 @@ export default function VideoCard({ video }: { video: VideoCardData }) {
           className="paw-thumb paw-thumb--blue block w-full cursor-pointer transition-[border-radius,box-shadow] duration-200 group-hover:rounded-xl group-hover:shadow-[0_0_0_2px_var(--accent-violet)] focus-visible:rounded-xl"
         >
           {video.thumbnailUrl && (
-            <Image src={video.thumbnailUrl} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw" className="object-cover" />
+            <Image src={video.thumbnailUrl} alt="" aria-hidden="true" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw" className="object-cover" />
           )}
           <span className="paw-thumb__play group-hover:opacity-100 group-focus-visible:opacity-100">
             <span className="!w-12 !h-12">
@@ -64,7 +64,7 @@ export default function VideoCard({ video }: { video: VideoCardData }) {
       )}
 
       <div className="paw-video__row">
-        <Image src="/images/niharika-headshot.jpg" alt="" width={36} height={36} className="paw-avatar" />
+        <Image src="/images/niharika-headshot.jpg" alt="" aria-hidden="true" width={36} height={36} className="paw-avatar" />
         <div className="min-w-0">
           <h2 className="paw-video__title group-hover:text-primary transition-colors">
             <a href={video.externalUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">

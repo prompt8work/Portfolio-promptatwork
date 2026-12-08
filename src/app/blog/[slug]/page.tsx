@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import Nav from "../../../components/Nav";
 import PageTransition from "../../../components/PageTransition";
 import SiteFooter from "../../../components/SiteFooter";
 import ArrowLink from "../../../components/ui/ArrowLink";
@@ -148,7 +147,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           { name: post.title, path: `/blog/${post.slug}` },
         ])}
       />
-      <Nav />
       <main>
         <section className="w-full">
           <div className="max-w-[800px] mx-auto px-5 sm:px-10 pt-16 sm:pt-20 pb-24 sm:pb-28 flex flex-col gap-10">
@@ -203,7 +201,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden">
                   <Image
                     src={post.coverImage}
-                    alt=""
+                    alt="" aria-hidden="true"
                     fill
                     sizes="(max-width: 800px) 100vw, 800px"
                     className="object-cover"

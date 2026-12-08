@@ -72,7 +72,7 @@ export default async function ContentPreview() {
                 <a href={video.externalUrl} target="_blank" rel="noopener noreferrer" className="paw-card h-full p-0 gap-0 overflow-hidden">
                   <Thumb variant="warm" aspect="auto" className="h-[240px] rounded-none">
                     {video.thumbnailUrl && (
-                      <Image src={video.thumbnailUrl} alt="" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover opacity-80" />
+                      <Image src={video.thumbnailUrl} alt="" aria-hidden="true" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover opacity-80" />
                     )}
                     <div className="absolute inset-0 p-6 flex flex-col justify-between">
                       <span className="label-md self-start h-6 px-2.5 rounded-md inline-flex items-center bg-[color-mix(in_srgb,var(--surface-container-lowest)_70%,transparent)] border border-line text-tertiary">

@@ -38,7 +38,7 @@ export default async function Courses() {
       <div className="max-w-[1280px] mx-auto px-4 sm:px-8 py-16 lg:py-[72px]">
         <SectionHeader eyebrow={home.coursesHeading?.eyebrow} title={home.coursesHeading?.title ?? ""} link={{ href: "/training", label: "All courses" }} />
 
-        <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <StaggerGrid className="ch-snap grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {trainings.map((t, i) => {
             const { variant, glyph } = art[i % art.length];
             const status = batchLine(batches[i]);

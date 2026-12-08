@@ -1,7 +1,4 @@
-import Nav from "../../components/Nav";
 import SiteFooter from "../../components/SiteFooter";
-import DocsSidebar from "../../components/docs/DocsSidebar";
-import { getBlock, getPage } from "../../lib/content";
 import { AiLabNavProvider, type DocsGroup, type ProjectSeries } from "../../components/docs/AiLabNavContext";
 import { client } from "../../sanity/lib/client";
 import { aiLabNavQuery } from "../../sanity/lib/queries";
@@ -31,15 +28,15 @@ const rows = (base: string, list: NavRow[]) =>
  * experiment, prompt and automation, behind one persistent sidebar. Sections
  * with nothing published yet are left out of the sidebar until they fill. The
  * layout doesn't re-render on navigation, so only the centre column
- * changes as you move around — Nav, sidebar and footer stay put. Each page
+ * changes as you move around — sidebar and footer stay put. Each page
  * renders <PageTransition><DocsArticle>…</DocsArticle></PageTransition>.
  */
 export default async function AiLabLayout({ children }: LayoutProps<"/ai-lab">) {
-  const [data, page]: [AiLabNavData, Awaited<ReturnType<typeof getPage>>] = await Promise.all([client.fetch(aiLabNavQuery), getPage("ai-lab")]);
+  const data: AiLabNavData = await client.fetch(aiLabNavQuery);
 
   const groups: DocsGroup[] = [
     {
-      title: "Start",
+      title: "Getting started",
       href: "/ai-lab",
       items: [{ title: "Overview", href: "/ai-lab", summary: "Where to start and how the lab is organised." }],
     },
@@ -57,7 +54,7 @@ export default async function AiLabLayout({ children }: LayoutProps<"/ai-lab">) 
     { title: aiLabLabel("/ai-lab/prompts"), href: "/ai-lab/prompts", items: rows("/ai-lab/prompts", data.prompts) },
     { title: aiLabLabel("/ai-lab/automations"), href: "/ai-lab/automations", items: rows("/ai-lab/automations", data.automations) },
     { title: aiLabLabel("/ai-lab/tools"), href: "/ai-lab/tools", items: rows("/ai-lab/tools", data.tools) },
-  ].filter((g) => g.title === "Start" || g.items.length > 0);
+  ].filter((g) => g.title === "Getting started" || g.items.length > 0);
 
   // A case study and the entries documenting parts of the same project read
   // as one series (DocsPrevNext, DocsProjectParts). Unpublished parts resolve
@@ -76,12 +73,9 @@ export default async function AiLabLayout({ children }: LayoutProps<"/ai-lab">) 
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Nav />
       <AiLabNavProvider groups={groups} series={series}>
-        <div className="flex-1 w-full max-w-[1440px] mx-auto lg:grid lg:grid-cols-[280px_minmax(0,1fr)]">
-          <DocsSidebar cta={getBlock(page, "sidebar-cta")} />
-          <main className="min-w-0">{children}</main>
-        </div>
+        {/* The sidebar grid is in (docs)/layout.tsx and, under its hero, in page.tsx. */}
+        <div className="flex-1 flex flex-col">{children}</div>
       </AiLabNavProvider>
       <SiteFooter />
     </div>

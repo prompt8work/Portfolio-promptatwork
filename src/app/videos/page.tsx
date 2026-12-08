@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Nav from "../../components/Nav";
 import PageTransition from "../../components/PageTransition";
 import SiteFooter from "../../components/SiteFooter";
 import VideoBrowser from "../../components/videos/VideoBrowser";
@@ -49,7 +48,6 @@ export default async function VideosPage() {
     // Bootcamps, Library) are left out until there's something behind them.
     <PageTransition className="min-h-screen">
       {videosJsonLd && <JsonLd data={videosJsonLd} />}
-      <Nav />
       <main>
         <section className="w-full">
           <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-10 sm:pt-12 pb-20">

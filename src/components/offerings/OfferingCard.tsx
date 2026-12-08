@@ -49,7 +49,7 @@ export function OfferingBanner({ o, border = t.cover }: { o: Offering; border?: 
     <div className={`relative flex aspect-video flex-col justify-between overflow-hidden rounded-[14px] border bg-linear-to-br p-[18px] ${border} ${bg}`}>
       {o.image ? (
         <>
-          <Image src={o.image} alt="" fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
+          <Image src={o.image} alt="" aria-hidden="true" fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
           <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/55 via-transparent to-black/60" />
         </>
       ) : (

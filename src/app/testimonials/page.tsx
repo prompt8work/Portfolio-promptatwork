@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Nav from "../../components/Nav";
 import PageTransition from "../../components/PageTransition";
 import SiteFooter from "../../components/SiteFooter";
 import SectionHeading from "../../components/ui/SectionHeading";
@@ -8,8 +7,9 @@ import MotionCard from "../../components/motion/MotionCard";
 import { StaggerGrid, StaggerItem } from "../../components/motion/StaggerGrid";
 import TestimonialForm from "../../components/testimonials/TestimonialForm";
 import { getPublishedTestimonials } from "../../supabase/testimonialRepository";
-import { buildMetadata } from "../../lib/site";
+import { buildMetadata, buildBreadcrumbJsonLd } from "../../lib/site";
 import { getBlock, getPage } from "../../lib/content";
+import JsonLd from "../../components/JsonLd";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPage("testimonials");
@@ -25,7 +25,7 @@ export default async function TestimonialsPage() {
 
   return (
     <PageTransition className="min-h-screen">
-      <Nav />
+      <JsonLd data={buildBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Testimonials", path: "/testimonials" }])} />
       <main>
         <section className="w-full">
           <div className="max-w-[1100px] mx-auto px-5 sm:px-10 pt-16 sm:pt-20 pb-10">

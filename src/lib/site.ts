@@ -77,9 +77,13 @@ export function buildMetadata({
   // one) instead of using the bare picture.
   card?: ShareCard;
 }) {
-  // Every page title carries the brand, so Google learns "PromptAtWork"
-  // is this site even when a title comes from content that omits it.
-  title = /promptatwork/i.test(title) ? title : `${title} | PromptAtWork`;
+  // Titles carry the brand when it fits: Google shows about 60 characters,
+  // and a cut-off title loses the words that matter. A longer title keeps
+  // its own words; the brand is still in og:site_name and the site's
+  // WebSite / Person structured data. Content titles over 60 characters are
+  // flagged by `npm run seo:check` (fix them in Sanity's SEO title field).
+  const branded = `${title} | PromptAtWork`;
+  title = /promptatwork/i.test(title) || branded.length > 60 ? title : branded;
   const canonicalUrl = getCanonicalUrl(path);
   const variant = ogVariant ?? inferOgVariant(path);
   const ogImageUrl = card

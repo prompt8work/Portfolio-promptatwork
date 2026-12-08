@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAiLabNav, useDocsLabel } from "./AiLabNavContext";
 
@@ -22,11 +22,12 @@ function SearchIcon() {
 }
 
 /**
- * ⌘K / Ctrl+K search across every AI Lab entry — titles, summaries and the
+ * Search across every AI Lab entry — titles, summaries and the
  * group each belongs to. The index is the sidebar tree already on the
  * client, so there's no search service; the dataset is small enough that
- * a substring match is the right amount of complexity. Only the full
- * (desktop) instance binds the shortcut; `compact` is the mobile trigger.
+ * a substring match is the right amount of complexity. ⌘K opens the site
+ * search instead (nav/SearchPalette.tsx), which covers these entries too;
+ * `compact` is the mobile trigger.
  */
 export default function DocsSearch({ compact = false }: { compact?: boolean }) {
   const groups = useAiLabNav();
@@ -49,20 +50,6 @@ export default function DocsSearch({ compact = false }: { compact?: boolean }) {
   );
   const q = query.trim().toLowerCase();
   const results = (q ? index.filter((e) => q.split(/\s+/).every((w) => e.haystack.includes(w))) : index).slice(0, 12);
-
-  useEffect(() => {
-    if (compact) return;
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setQuery("");
-        setCursor(0);
-        setOpen((v) => !v);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [compact]);
 
   const openSearch = () => {
     setQuery("");
@@ -94,9 +81,6 @@ export default function DocsSearch({ compact = false }: { compact?: boolean }) {
         >
           <SearchIcon />
           <span>Search the {label === "AI Lab" ? "lab" : label.toLowerCase()}</span>
-          <kbd className="ml-auto font-mono text-[10.5px] text-muted border border-line rounded px-1.5 py-0.5">
-            ⌘K
-          </kbd>
         </button>
       )}
 

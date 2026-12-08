@@ -3,6 +3,7 @@ import { cardImageMetaField, coverImageField } from "./cardImage";
 import { diagramsField } from "./processDiagram";
 import { diagramPlacements } from "./diagramPlacements";
 import { engineeringAreasField } from "./engineeringArea";
+import { seoDescriptionField, seoTitleField } from "./seoFields";
 
 // Originally mirrored the static data/projects.ts (since removed) field-for-field (built for PRD §20's detail-page
 // structure, which is more complete than the §64 schema stub) so the Phase 2
@@ -71,6 +72,8 @@ export default defineType({
       of: [{ type: "reference", to: [{ type: "project" }, { type: "tool" }, { type: "prompt" }, { type: "experiment" }, { type: "automation" }] }],
     }),
     defineField({ name: "publishedAt", type: "datetime" }),
+    seoTitleField(),
+    seoDescriptionField(),
   ],
   preview: {
     select: { title: "title", subtitle: "category", media: "coverImage" },

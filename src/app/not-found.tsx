@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Nav from "../components/Nav";
 import PageTransition from "../components/PageTransition";
 import SiteFooter from "../components/SiteFooter";
 import PageHeader from "../components/ui/PageHeader";
@@ -18,7 +17,6 @@ export default async function NotFound() {
   const page = await getPage("not-found");
   return (
     <PageTransition className="min-h-screen flex flex-col">
-      <Nav />
       <main className="flex-1">
         <section className="w-full">
           <div className="max-w-[760px] mx-auto px-5 sm:px-10 pt-16 sm:pt-20 pb-24">

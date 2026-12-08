@@ -2,6 +2,7 @@ import { defineField, defineType } from "sanity";
 import { cardImageMetaField, coverImageField } from "./cardImage";
 import { diagramsField } from "./processDiagram";
 import { diagramPlacements } from "./diagramPlacements";
+import { seoDescriptionField, seoTitleField } from "./seoFields";
 
 // PRD §65 fields exactly. `body` is plain text, not portable text — every
 // other long-form field in this codebase (project overview/solution/etc.)
@@ -43,8 +44,8 @@ export default defineType({
       to: [{ type: "blog" }],
       description: "The older post this one updates. The older post then links here automatically.",
     }),
-    defineField({ name: "seoTitle", type: "string" }),
-    defineField({ name: "seoDescription", type: "text", rows: 2 }),
+    seoTitleField(),
+    seoDescriptionField(),
     diagramsField(diagramPlacements.blog, { inlineNote: true }),
     defineField({
       name: "relatedContent",

@@ -1,6 +1,4 @@
-import Nav from "../../components/Nav";
 import SiteFooter from "../../components/SiteFooter";
-import DocsSidebar from "../../components/docs/DocsSidebar";
 import { AiLabNavProvider, type DocsGroup } from "../../components/docs/AiLabNavContext";
 import { client } from "../../sanity/lib/client";
 import { trainingsQuery } from "../../sanity/lib/queries";
@@ -26,7 +24,7 @@ export default async function TrainingLayout({ children }: LayoutProps<"/trainin
 
   const groups: DocsGroup[] = [
     {
-      title: "Start",
+      title: "Getting started",
       href: "/training",
       items: [{ title: "Overview", href: "/training", summary: "Every workshop, course and institute in one place." }],
     },
@@ -42,16 +40,13 @@ export default async function TrainingLayout({ children }: LayoutProps<"/trainin
       href: "/training#courses",
       items: courses.map((c) => ({ title: c.title, href: trainingPath(c.slug), summary: c.description })),
     },
-  ].filter((g) => g.title === "Start" || g.items.length > 0);
+  ].filter((g) => g.title === "Getting started" || g.items.length > 0);
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Nav />
       <AiLabNavProvider groups={groups} label="Training">
-        <div className="flex-1 w-full max-w-[1440px] mx-auto lg:grid lg:grid-cols-[280px_minmax(0,1fr)]">
-          <DocsSidebar />
-          <main className="min-w-0">{children}</main>
-        </div>
+        {/* The sidebar grid is in (docs)/layout.tsx and, under its hero, in page.tsx. */}
+        <div className="flex-1 flex flex-col">{children}</div>
       </AiLabNavProvider>
       <SiteFooter />
     </div>

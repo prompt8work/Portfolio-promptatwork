@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { seoDescriptionField, seoTitleField } from "./seoFields";
 
 // One document per portfolio page (/portfolio/[slug]): "AI Solutions
 // Engineer" for engineering audiences and "AI Enablement Officer &
@@ -79,7 +80,8 @@ export default defineType({
     defineField({ name: "slug", type: "slug", group: "page", options: { source: "title" }, validation: (r) => r.required() }),
     defineField({ name: "order", type: "number", group: "page", description: "Position on the /portfolio landing page", initialValue: 0 }),
     defineField({ name: "summary", type: "text", rows: 2, group: "page", description: "Landing-page card text and search description", validation: (r) => r.required() }),
-    defineField({ name: "seoTitle", type: "string", group: "page" }),
+    seoTitleField("page"),
+    seoDescriptionField("page"),
 
     // Hero
     defineField({

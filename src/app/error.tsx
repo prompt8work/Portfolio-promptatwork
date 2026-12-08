@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import Nav from "../components/Nav";
 import SiteFooterView from "../components/SiteFooterView";
 
 // Catches uncaught exceptions below the root layout — most likely a Sanity
@@ -16,7 +15,6 @@ export default function ErrorPage({ error, retry }: { error: Error & { digest?: 
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Nav />
       <main className="flex-1">
         <div className="max-w-[760px] mx-auto px-5 sm:px-10 pt-16 sm:pt-20 pb-24">
           <p className="font-mono text-xs tracking-[0.14em] text-primary mb-3">ERROR</p>
