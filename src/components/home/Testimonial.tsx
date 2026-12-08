@@ -18,6 +18,7 @@ export default async function Testimonial() {
 
   return (
     <section
+      id="testimonials"
       className="w-full"
       style={{ background: "radial-gradient(50% 70% at 50% 100%, color-mix(in srgb, var(--accent-violet) 14%, transparent), transparent 70%)" }}
     >
@@ -29,7 +30,7 @@ export default async function Testimonial() {
           </h2>
         </Reveal>
 
-        <StaggerGrid className={`grid grid-cols-1 gap-6 items-stretch w-full ${cols}`}>
+        <StaggerGrid className={`ch-snap ch-snap--wide grid grid-cols-1 gap-6 items-stretch w-full ${cols}`}>
           {testimonials.map((t, i) => {
             const detail = [t.role, t.organization].filter(Boolean).join(", ");
             return (

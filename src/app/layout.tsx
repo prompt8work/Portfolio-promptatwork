@@ -6,6 +6,8 @@ import { getSiteSettings } from "../lib/content";
 import { motionCssVars } from "../lib/motion";
 import { themeScript } from "../lib/theme";
 import MotionProvider from "../components/motion/MotionProvider";
+import ChromeTop from "../components/nav/ChromeTop";
+import SiteChrome from "../components/nav/SiteChrome";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -74,7 +76,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // suppressHydrationWarning (Next guide: preventing-flash-before-hydration).
     <html
       lang="en-IN"
-      data-theme="dark"
+      data-theme="light"
       className={`${geistSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
       style={motionCssVars}
       suppressHydrationWarning
@@ -93,7 +95,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           cz-shortcut-listen) inject attributes onto <body> before React
           hydrates — a client-only mismatch, not a real SSR bug. */}
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          {/* No menu bar (design/promptatwork-hero-redesign): pages with a
+              circuit hero carry their own links; everything else gets the
+              top spacer / phone logo row, the scroll pill and the tab bar. */}
+          <ChromeTop />
+          {children}
+          <SiteChrome />
+        </MotionProvider>
       </body>
     </html>
   );

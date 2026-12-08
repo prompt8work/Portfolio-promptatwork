@@ -7,6 +7,7 @@ import {
   portfolioSlugsQuery,
   projectSlugsQuery,
   promptSlugsQuery,
+  sitemapPageUpdatedAtQuery,
   sitemapUpdatedAtQuery,
   toolSlugsQuery,
   trainingSlugsQuery,
@@ -19,7 +20,8 @@ import { getWorkshops } from "../lib/content";
 // hand-maintained list that can drift from what's actually published).
 // Training workshops are "Workshop / course" documents, read the same way
 // their pages read them.
-// /studio is deliberately excluded — see robots.ts.
+// /studio is deliberately excluded — see robots.ts. /cover-letter is
+// noindex (shared by link only), so it is left out too.
 export const revalidate = 3600;
 
 const staticPaths = [
@@ -33,7 +35,6 @@ const staticPaths = [
   "/ai-lab/automations",
   "/blog",
   "/contact",
-  "/cover-letter",
   "/portfolio",
   "/privacy",
   "/testimonials",
@@ -49,7 +50,7 @@ function priorityFor(path: string): number {
   if (["/training", "/ai-lab", "/contact", "/portfolio"].includes(path)) return 0.9;
   if (path.startsWith("/portfolio/")) return 0.9;
   if (path.startsWith("/training/") || path === "/blog") return 0.8;
-  if (["/privacy", "/cover-letter"].includes(path)) return 0.3;
+  if (path === "/privacy") return 0.3;
   return 0.6;
 }
 
@@ -63,7 +64,28 @@ const pathPrefixByType: Record<string, string> = {
   automation: "/ai-lab/automations/",
   blog: "/blog/",
   training: "/training/",
+  workshop: "/training/",
   portfolioProfile: "/portfolio/",
+};
+
+// The document holding each static page's own words (Page key, or the Home
+// page / Cover letter singletons), so editing a page's copy updates its date.
+const pagePathByKey: Record<string, string> = {
+  homePage: "/",
+  "ai-lab": "/ai-lab",
+  "ai-lab-work": "/ai-lab/work",
+  "ai-lab-engineering": "/ai-lab/engineering",
+  "ai-lab-automations": "/ai-lab/automations",
+  "ai-lab-tools": "/ai-lab/tools",
+  "ai-lab-experiments": "/ai-lab/experiments",
+  "ai-lab-prompts": "/ai-lab/prompts",
+  training: "/training",
+  videos: "/videos",
+  blog: "/blog",
+  contact: "/contact",
+  testimonials: "/testimonials",
+  portfolio: "/portfolio",
+  privacy: "/privacy",
 };
 
 // Section hubs list entries of these types, so a hub counts as changed
@@ -77,7 +99,7 @@ const hubTypes: Record<string, string[]> = {
   "/ai-lab/experiments": ["experiment"],
   "/ai-lab/automations": ["automation"],
   "/blog": ["blog"],
-  "/training": ["training"],
+  "/training": ["training", "workshop"],
   "/portfolio": ["portfolioProfile", "project"],
 };
 
@@ -95,6 +117,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       client.fetch<string[]>(portfolioSlugsQuery),
       client.fetch<{ _type: string; slug: string; _updatedAt: string }[]>(sitemapUpdatedAtQuery),
     ]);
+  const pageDocs = await client.fetch<{ _type: string; key?: string; _updatedAt: string }[]>(sitemapPageUpdatedAtQuery);
+  const pageUpdatedAt = new Map<string, string>();
+  for (const d of pageDocs) {
+    const path = pagePathByKey[d._type === "page" ? (d.key ?? "") : d._type];
+    if (path) pageUpdatedAt.set(path, d._updatedAt);
+  }
 
   // Search engines stop trusting <lastmod> when every URL claims "today",
   // so only real Sanity edit dates are sent; pages without one omit it.
@@ -106,7 +134,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if ((newestByType.get(doc._type) ?? "") < doc._updatedAt) newestByType.set(doc._type, doc._updatedAt);
   }
   const lastModifiedFor = (path: string): Date | undefined => {
-    const dates = path in hubTypes ? hubTypes[path].map((t) => newestByType.get(t)) : [updatedAtByPath.get(path)];
+    const dates = [
+      ...(path in hubTypes ? hubTypes[path].map((t) => newestByType.get(t)) : [updatedAtByPath.get(path)]),
+      pageUpdatedAt.get(path),
+    ];
     const newest = dates.filter((d): d is string => Boolean(d)).sort().at(-1);
     return newest ? new Date(newest) : undefined;
   };

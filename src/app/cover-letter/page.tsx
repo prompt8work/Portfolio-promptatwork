@@ -8,7 +8,8 @@ import { getCoverLetter, getSiteSettings } from "../../lib/content";
 // button) lives in CoverLetterContent, a Client Component.
 export async function generateMetadata(): Promise<Metadata> {
   const letter = await getCoverLetter();
-  return buildMetadata({ title: letter.pageTitle, description: letter.seoDescription, path: "/cover-letter" });
+  // Shared by link only: kept out of search results and the sitemap.
+  return { ...buildMetadata({ title: letter.pageTitle, description: letter.seoDescription, path: "/cover-letter" }), robots: { index: false, follow: true } };
 }
 
 export default async function CoverLetterPage() {

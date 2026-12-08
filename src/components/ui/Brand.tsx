@@ -9,7 +9,7 @@ export default function Brand({ size = 36 }: { size?: 30 | 36 }) {
     <Link href="/" className="paw-brand" aria-label={`${brand.name} home`}>
       <Image
         src={brand.logo}
-        alt=""
+        alt="" aria-hidden="true"
         width={size}
         height={size}
         className="paw-brand__logo"

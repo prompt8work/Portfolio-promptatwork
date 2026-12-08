@@ -14,7 +14,7 @@ const workshopProjection = groq`{
   "slug": slug.current, category, title, coverTitle, coverVariant, tone,
   "tags": coalesce(tags, []), "highlights": coalesce(highlights, []), description,
   "idealFor": coalesce(idealFor, []), "image": cardImage.asset->url,
-  sessionFormat, programs, timelinesIntro, modules, version,
+  sessionFormat, programs, timelinesIntro, modules, version, seoTitle, seoDescription,
   "changelog": changelog[] | order(date desc){ _key, version, date, summary, "postSlug": post->slug.current },
   "resources": resources[]{ _key, title, description, kind, meta, url,
     "fileUrl": file.asset->url, "fileName": file.asset->originalFilename }
@@ -25,6 +25,12 @@ export const getSiteSettings = cache(
 );
 
 export const getHomePage = cache((): Promise<HomePage> => client.fetch(groq`*[_id == "home-page"][0]`));
+
+/** Name and designation shown in every circuit hero. */
+export const getHeroPerson = cache(async () => {
+  const [settings, home] = await Promise.all([getSiteSettings(), getHomePage()]);
+  return { name: settings.personName, designation: home.heroPersonRole };
+});
 
 export const getPage = cache(
   (key: string): Promise<Page> => client.fetch(groq`*[_type == "page" && key == $key][0]`, { key }).then((p) => p ?? { key }),

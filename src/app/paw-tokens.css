@@ -142,3 +142,74 @@
 [data-theme="light"] {
   color-scheme: light;
 }
+
+/* Circuit hero and site chrome (design/promptatwork-hero-redesign, context
+   file §3 and §6). Dark first, like the rest of this file. */
+:root,
+[data-theme="dark"] {
+  --hero-bg:
+    radial-gradient(40% 55% at 0% 50%, rgba(37, 99, 235, 0.16), transparent 70%),
+    radial-gradient(40% 50% at 82% 40%, rgba(124, 58, 237, 0.1), transparent 70%),
+    linear-gradient(180deg, #0f172a, #0b1326);
+  --hero-h1-weight: 500;
+  --hero-h1: #dae2fd;
+  --hero-accent-from: #adc6ff;
+  --hero-accent-to: #d0bcff;
+  --glass-bg: rgba(15, 23, 42, 0.72);
+  --hero-card-shadow: 0 8px 32px rgba(2, 6, 23, 0.45);
+  --warm: #ffb786;
+  --well-bg: #0b1326;
+  --well-border: #1e293b;
+  --well-text: #f8fafc;
+  --well-meta: #94a3b8;
+  --status-done: #adc6ff;
+  --status-running: #ffb786;
+  --status-queued: #94a3b8;
+  --ch-node: #4d8eff;
+  --ch-node-glow: rgba(77, 142, 255, 0.6);
+  --ch-orchfill: #0f172a;
+  --ch-orchstroke: #4d8eff;
+  --ch-ink-from: #4d8eff;
+  --ch-ink-to: #8b5cf6;
+  --ch-thread-from: #4d8eff;
+  --ch-thread-from-op: 0.35;
+  --ch-thread-to: #adc6ff;
+  --ch-wire0: #4d8eff;
+  --ch-wire1: #8b5cf6;
+  --ch-glow-blue: #3b82f6;
+  --ch-glow-blue-op: 0.16;
+  --ch-glow-violet: #8b5cf6;
+  --ch-dot: #94a3b8;
+  --ch-pulse: #8b5cf6;
+  --ch-bead: #4d8eff;
+  --scrim: rgba(2, 6, 23, 0.6);
+}
+[data-theme="light"] {
+  --hero-bg:
+    radial-gradient(40% 55% at 0% 50%, rgba(37, 99, 235, 0.1), transparent 70%),
+    radial-gradient(40% 50% at 82% 40%, rgba(124, 58, 237, 0.1), transparent 70%),
+    linear-gradient(180deg, #f8fafc, #f1f5f9);
+  --hero-h1-weight: 600;
+  --hero-h1: #0f172a;
+  --hero-accent-from: #2563eb;
+  --hero-accent-to: #7c3aed;
+  --glass-bg: rgba(255, 255, 255, 0.82);
+  --hero-card-shadow: 0 24px 64px rgba(79, 70, 229, 0.14), 0 2px 8px rgba(15, 23, 42, 0.04);
+  --warm: #c2410c;
+  --ch-node: #2563eb;
+  --ch-node-glow: rgba(37, 99, 235, 0.55);
+  --ch-orchfill: #ffffff;
+  --ch-orchstroke: #2563eb;
+  --ch-ink-from: #2563eb;
+  --ch-ink-to: #7c3aed;
+  --ch-thread-from: #93c5fd;
+  --ch-thread-from-op: 0.45;
+  --ch-thread-to: #2563eb;
+  --ch-wire0: #2563eb;
+  --ch-wire1: #7c3aed;
+  --ch-glow-blue-op: 0.14;
+  --ch-dot: #475569;
+  --ch-pulse: #7c3aed;
+  --ch-bead: #2563eb;
+  --scrim: rgba(15, 23, 42, 0.38);
+}

@@ -1,0 +1,311 @@
+/* Site navigation without a menu bar (design/promptatwork-hero-redesign,
+   context file §4 and §8): the desktop scroll pill, and on phones and
+   tablets the bottom tab bar, the section pill and the sheets. Colours are
+   tokens from paw-tokens.css. */
+
+/* --- Desktop scroll pill (§4.1) ------------------------------------------ */
+.ch-pill {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 6px 6px 6px 8px;
+  border-radius: 9999px;
+  opacity: 0;
+  transform: translate(-50%, -12px);
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease-out,
+    transform 0.2s ease-out;
+}
+.ch-pill.is-on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+.ch-pill-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  background: none;
+  cursor: pointer;
+}
+.ch-pill-search:hover {
+  color: var(--text-primary);
+}
+@media (max-width: 1240px) {
+  .ch-pill {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ch-pill {
+    transition: none;
+  }
+}
+
+/* --- Sheets on <dialog> (§8) --------------------------------------------- */
+.ch-sheet {
+  position: fixed;
+  inset: auto 0 0 0;
+  margin: 0 auto;
+  width: 100%;
+  max-width: min(760px, 100%);
+  max-height: 86vh;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-bottom: 0;
+  border-radius: 24px 24px 0 0;
+  background: var(--surface-card);
+  color: var(--text-primary);
+  box-shadow: var(--hero-card-shadow);
+}
+.ch-sheet[open] {
+  animation: ch-sheet-in 0.24s ease-out;
+}
+.ch-sheet::backdrop {
+  background: var(--scrim);
+}
+.ch-sheet-body {
+  padding: 10px max(20px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
+}
+.ch-grab {
+  width: 40px;
+  height: 4px;
+  margin: 0 auto 12px;
+  border-radius: 9999px;
+  background: var(--border-subtle);
+}
+@keyframes ch-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+/* "Jump to a section": rows on a vertical gradient trace. */
+.ch-jump {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ch-jump::before {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 22px;
+  bottom: 22px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--accent-blue), var(--accent-violet));
+}
+.ch-jump button {
+  position: relative;
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 12px 0 15px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.ch-jump-node {
+  z-index: 1;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 2px solid var(--accent-blue);
+  background: var(--surface-card);
+}
+.ch-jump button[aria-current="true"] {
+  background: color-mix(in srgb, var(--accent-blue) 10%, transparent);
+}
+.ch-jump button[aria-current="true"] .ch-jump-node {
+  border: 0;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-violet));
+}
+
+/* Section pill, home on phones (§4.2): 12px above the tab bar. */
+.ch-secpill {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: calc(94px + env(safe-area-inset-bottom, 0px));
+  z-index: 41;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  color: var(--text-primary);
+  font: 500 11px var(--font-jetbrains-mono), ui-monospace, monospace;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+@media (min-width: 1241px) {
+  .ch-secpill {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ch-sheet[open] {
+    animation: none;
+  }
+}
+
+/* --- Top of pages without a hero ----------------------------------------- */
+.ch-chrome-top {
+  height: 80px; /* the floating pill: 16px + 48px + 16px */
+}
+.ch-chrome-top-row {
+  display: none;
+}
+body:has([data-hero]) .ch-chrome-top {
+  display: none;
+}
+@media (max-width: 1240px) {
+  .ch-chrome-top {
+    height: auto;
+  }
+  .ch-chrome-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 48px;
+    margin-top: 14px;
+    padding: 0 max(20px, env(safe-area-inset-right, 0px)) 0 max(20px, env(safe-area-inset-left, 0px));
+  }
+}
+
+/* --- Bottom tab bar (§4.2) ------------------------------------------------ */
+.ch-tabbar {
+  display: none;
+}
+@media (max-width: 1240px) {
+  .ch-tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 8px max(6px, env(safe-area-inset-right, 0px)) calc(22px + env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-left, 0px));
+    border-width: 1px 0 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  /* Room under the page for the bar. */
+  body:has(.ch-tabbar) {
+    padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  }
+}
+.ch-tab {
+  position: relative;
+  min-height: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.ch-tab[aria-current="page"] {
+  color: var(--primary);
+  font-weight: 600;
+}
+.ch-tab[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  width: 28px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-violet));
+}
+.ch-more-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--canvas);
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 500;
+}
+.ch-more-row[aria-current="page"] {
+  color: var(--primary);
+}
+
+/* Sticky offsets for page content (docs sidebar, table of contents): clear
+   the floating pill on desktop; nothing to clear on phones. */
+:root {
+  --chrome-top: 80px;
+}
+@media (max-width: 1240px) {
+  :root {
+    --chrome-top: 0px;
+  }
+}
+
+@media print {
+  .ch-pill,
+  .ch-tabbar,
+  .ch-secpill,
+  .ch-chrome-top {
+    display: none !important;
+  }
+}
+
+/* --- Search panel (§8) ------------------------------------------------------ */
+.ch-palette {
+  position: fixed;
+  top: 120px;
+  margin: 0 auto;
+  width: min(640px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 140px);
+  padding: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  box-shadow: var(--hero-card-shadow), 0 30px 80px rgba(15, 23, 42, 0.25);
+}
+.ch-palette::backdrop {
+  background: var(--scrim);
+}
+@media (max-width: 640px) {
+  .ch-palette {
+    top: max(16px, env(safe-area-inset-top, 0px));
+  }
+}
+
+/* Anchored sections land below the floating pill on desktop. */
+.ch-rsec {
+  scroll-margin-top: calc(var(--chrome-top) + 12px);
+}

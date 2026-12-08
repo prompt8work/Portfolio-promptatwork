@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Nav from "../../../components/Nav";
 import PageTransition from "../../../components/PageTransition";
 import PortfolioProfileView from "../../../components/portfolio/PortfolioProfileView";
 import SiteFooter from "../../../components/SiteFooter";
@@ -38,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!profile) return {};
   return buildMetadata({
     title: profile.seoTitle ?? `${profile.title} — ${s.personName} | ${s.brandName}`,
-    description: profile.summary,
+    description: profile.seoDescription || profile.summary,
     path: portfolioPath(profile.slug),
     image: profile.heroImage?.url,
   });
@@ -70,7 +69,6 @@ export default async function PortfolioProfilePage({ params }: { params: Promise
       className="relative min-h-screen overflow-x-hidden bg-[radial-gradient(900px_500px_at_10%_-10%,color-mix(in_srgb,var(--accent-blue)_14%,transparent),transparent_60%),radial-gradient(900px_600px_at_95%_5%,color-mix(in_srgb,var(--accent-violet)_10%,transparent),transparent_60%)]"
     >
       {profile.faq?.items?.length ? <JsonLd data={buildFaqJsonLd(profile.faq.items)} /> : null}
-      <Nav />
       <main id="top">
         <PortfolioProfileView p={view} settings={settings} aiLabProjects={aiLabProjects} personName={site.personName} />
       </main>

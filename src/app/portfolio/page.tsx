@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Code, GraduationCap } from "lucide-react";
-import Nav from "../../components/Nav";
 import PageTransition from "../../components/PageTransition";
 import SiteFooter from "../../components/SiteFooter";
 import IntroFade from "../../components/motion/IntroFade";
 import { StaggerGrid, StaggerItem } from "../../components/motion/StaggerGrid";
 import { TagList } from "../../components/paw/Tag";
 import { getPortfolioProfiles, getPortfolioSettings, portfolioPath } from "../../lib/portfolio";
-import { buildMetadata } from "../../lib/site";
+import { buildMetadata, buildBreadcrumbJsonLd } from "../../lib/site";
 import { getPage, getSiteSettings } from "../../lib/content";
+import JsonLd from "../../components/JsonLd";
 
 export const revalidate = 60;
 
@@ -30,7 +30,7 @@ export default async function PortfolioPage() {
 
   return (
     <PageTransition className="relative min-h-screen overflow-x-hidden">
-      <Nav />
+      <JsonLd data={buildBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Portfolio", path: "/portfolio" }])} />
       <main
         style={{
           background:

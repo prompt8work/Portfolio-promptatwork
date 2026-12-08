@@ -39,6 +39,7 @@ export type Offering = {
 export type DiagramNode = { _key: string; title: string; detail?: string; tone?: "plain" | "source" | "core" | "output" };
 
 export type PortfolioProfile = {
+  seoDescription?: string;
   title: string;
   slug: string;
   summary: string;

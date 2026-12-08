@@ -1,6 +1,7 @@
-// Single source for every site-wide link list: the header menu (Nav.tsx,
-// used on every page including /portfolio), the AI Lab dropdown and sidebar
-// groups, and the footer columns. Edit here, not in the components.
+// Single source for every site-wide link list: the links inside the circuit
+// hero, the scroll pill and the tab bar (components/hero, components/nav),
+// the AI Lab sections and the footer columns. Edit here, not in the
+// components.
 //
 // Absolute paths throughout, even for homepage anchors (/#about, not
 // #about) — a bare #anchor silently does nothing from any route other
@@ -12,9 +13,10 @@ export type NavLink = { href: string; label: string; external?: boolean };
 // old "P/" text mark is retired.
 export const brand = { name: "PromptAtWork", logo: "/images/brand/promptatwork-mark.png" };
 
-// The AI Lab hub's segments, in reading order, for Nav's dropdown. Tools &
-// Research (/ai-lab/tools) is left out of the dropdown; it stays in the AI
-// Lab sidebar and overview, which drop any section with nothing published
+// The AI Lab hub's segments, in reading order: the home AI Lab section, the
+// footer, the AI Lab hero card and site search. Tools & Research
+// (/ai-lab/tools) is left out here; it stays in the AI Lab sidebar and
+// overview, which drop any section with nothing published
 // (src/app/ai-lab/layout.tsx, src/app/ai-lab/page.tsx).
 export const aiLabSections: (NavLink & { description: string })[] = [
   { href: "/ai-lab", label: "Overview", description: "Where to start and how the lab is organised." },
@@ -79,15 +81,24 @@ export const portfolioSections: (NavLink & { description: string })[] = [
 
 // Labels follow the redesign (Courses = /training, TV = /videos); the URLs
 // are unchanged. The logo links home, so there's no Home item.
-export const mainNav: (NavLink & { children?: typeof aiLabSections })[] = [
-  { href: "/ai-lab", label: "AI Lab", children: aiLabSections },
+export const mainNav: NavLink[] = [
+  { href: "/ai-lab", label: "AI Lab" },
   { href: "/training", label: "Courses" },
   { href: "/videos", label: "TV" },
   { href: "/blog", label: "Blog" },
-  { href: "/portfolio", label: "Portfolio", children: portfolioSections },
+  { href: "/portfolio", label: "Portfolio" },
 ];
 
 export const contactCta: NavLink = { href: "/contact", label: "Let's Connect" };
+
+/** The search panel's "Jump to" rows (nav/SearchPalette.tsx), with a one-line description each. */
+export const searchJumps: (NavLink & { description: string })[] = [
+  { href: "/", label: "Home", description: "Courses, the AI Lab and the latest writing" },
+  { href: "/ai-lab", label: "AI Lab", description: "Case studies, systems, experiments, prompts and pipelines" },
+  { href: "/training", label: "Courses", description: "Workshops and programs, each with a handbook" },
+  { href: "/videos", label: "TV", description: "Videos from the YouTube channel" },
+  { href: "/blog", label: "Blog", description: "Reviews of AI tools and models, and explainers" },
+];
 
 /** Footer link columns; the LinkedIn link is the profile URL from Site settings (left out when it isn't known). */
 export const footerColumns = (linkedinUrl?: string): { title: string; links: NavLink[] }[] => [

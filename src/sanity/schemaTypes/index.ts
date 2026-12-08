@@ -17,6 +17,7 @@ import page from "./page";
 import workshop from "./workshop";
 import institute from "./institute";
 import coverLetter from "./coverLetter";
+import circuitHero from "./circuitHero";
 
 export const schema: { types: SchemaTypeDefinition[] } = {
   types: [
@@ -37,5 +38,6 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     workshop,
     institute,
     engineeringArea,
+    circuitHero,
   ],
 };

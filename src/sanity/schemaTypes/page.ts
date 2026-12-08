@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { seoDescriptionField, seoTitleField } from "./seoFields";
 
 // One document per site page (_id "page-<key>"): its SEO, its intro
 // (eyebrow, title, lead) and any extra named blocks the page shows, e.g.
@@ -40,6 +41,7 @@ export default defineType({
   groups: [
     { name: "intro", title: "Intro", default: true },
     { name: "blocks", title: "Blocks" },
+    { name: "circuit", title: "Circuit hero" },
     { name: "seo", title: "SEO" },
   ],
   fields: [
@@ -116,8 +118,16 @@ export default defineType({
         }),
       ],
     }),
-    defineField({ name: "seoTitle", type: "string", group: "seo" }),
-    defineField({ name: "seoDescription", type: "text", rows: 3, group: "seo" }),
+    // Only Courses (training), AI Lab (ai-lab) and Blog (blog) show it.
+    defineField({
+      name: "circuit",
+      title: "Circuit hero",
+      type: "circuitHero",
+      group: "circuit",
+      hidden: ({ document }) => !["training", "ai-lab", "blog"].includes(document?.key as string),
+    }),
+    seoTitleField("seo"),
+    seoDescriptionField("seo"),
     defineField({ name: "seoKeywords", type: "array", of: [{ type: "string" }], group: "seo" }),
   ],
   preview: {

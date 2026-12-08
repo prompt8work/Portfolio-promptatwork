@@ -45,6 +45,8 @@ export const projectBySlugQuery = groq`
   *[_type == "project" && visibility != "private" && slug.current == $slug][0] {
     "slug": slug.current,
     title,
+    seoTitle,
+    seoDescription,
     category,
     visibility,
     confidentialityNote,
@@ -146,6 +148,8 @@ export const toolBySlugQuery = groq`
   *[${publishedToolFilter} && slug.current == $slug][0] {
     "slug": slug.current,
     name,
+    seoTitle,
+    seoDescription,
     "cardImage": cardImage.asset->url,
     type,
     category,
@@ -195,6 +199,8 @@ export const promptBySlugQuery = groq`
   *[_type == "prompt" && slug.current == $slug][0] {
     "slug": slug.current,
     title,
+    seoTitle,
+    seoDescription,
     "cardImage": cardImage.asset->url,
     category,
     purpose,
@@ -229,6 +235,8 @@ export const experimentBySlugQuery = groq`
   *[_type == "experiment" && slug.current == $slug][0] {
     "slug": slug.current,
     title,
+    seoTitle,
+    seoDescription,
     "cardImage": cardImage.asset->url,
     objective,
     status,
@@ -266,6 +274,8 @@ export const automationBySlugQuery = groq`
   *[_type == "automation" && slug.current == $slug][0] {
     "slug": slug.current,
     title,
+    seoTitle,
+    seoDescription,
     "cardImage": cardImage.asset->url,
     category,
     description,
@@ -375,9 +385,15 @@ export const trainingSlugsQuery = groq`*[_type == "training" && registrationEnab
 // Real last-edited dates for the sitemap's <lastmod>. Which URLs exist is
 // still decided by the *SlugsQuery queries above; this only supplies dates.
 export const sitemapUpdatedAtQuery = groq`
-  *[_type in ["project", "tool", "prompt", "experiment", "automation", "blog", "training", "portfolioProfile", "engineeringArea"] && defined(slug.current) && !(_id in path("drafts.**"))] {
+  *[_type in ["project", "tool", "prompt", "experiment", "automation", "blog", "training", "workshop", "portfolioProfile", "engineeringArea"] && defined(slug.current) && !(_id in path("drafts.**"))] {
     _type, "slug": slug.current, _updatedAt
   }
+`;
+
+// Edit dates of the documents that hold a static page's own words (Page
+// documents by key, the Home page, the Cover letter), for the sitemap.
+export const sitemapPageUpdatedAtQuery = groq`
+  *[_type in ["page", "homePage", "coverLetter"] && !(_id in path("drafts.**"))] { _type, key, _updatedAt }
 `;
 
 // AI Lab → Engineering. Each area's evidence is every published entry that

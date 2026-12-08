@@ -2,8 +2,8 @@ import { ViewTransition, type ReactNode } from "react";
 
 /**
  * The outermost element of every page. Route changes crossfade the page
- * (`page-exit` / `page-enter` in globals.css) while Nav and SiteFooter,
- * which carry their own fixed view-transition-name, stay still.
+ * (`page-exit` / `page-enter` in globals.css) while the footer,
+ * which carries its own view-transition-name, stays still.
  *
  * It has to be the page's *outermost* element: React only runs a
  * ViewTransition's enter/exit when it is the top of the subtree being

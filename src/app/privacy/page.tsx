@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { PortableText, type PortableTextBlock, type PortableTextComponents } from "next-sanity";
-import Nav from "../../components/Nav";
 import PageTransition from "../../components/PageTransition";
 import SiteFooter from "../../components/SiteFooter";
 import PageHeader from "../../components/ui/PageHeader";
 import Reveal from "../../components/motion/Reveal";
-import { buildMetadata } from "../../lib/site";
+import { buildMetadata, buildBreadcrumbJsonLd } from "../../lib/site";
 import { getPage } from "../../lib/content";
+import JsonLd from "../../components/JsonLd";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPage("privacy");
@@ -47,7 +47,7 @@ export default async function PrivacyPage() {
   const page = await getPage("privacy");
   return (
     <PageTransition className="min-h-screen">
-      <Nav />
+      <JsonLd data={buildBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Privacy policy", path: "/privacy" }])} />
       <main>
         <section className="w-full">
           <div className="max-w-[760px] mx-auto px-5 sm:px-10 pt-16 sm:pt-20 pb-24">

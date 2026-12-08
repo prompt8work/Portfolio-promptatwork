@@ -19,7 +19,7 @@ export default function DocsArticle({ children }: { children: ReactNode }) {
         <DocsPrevNext />
       </article>
       <aside aria-label="On this page" className="hidden xl:block">
-        <div className="sticky top-[100px] flex flex-col gap-8">
+        <div className="sticky top-[calc(var(--chrome-top)+24px)] flex flex-col gap-8">
           <DocsProjectParts />
           <DocsToc />
         </div>

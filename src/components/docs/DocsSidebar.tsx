@@ -148,14 +148,14 @@ export default function DocsSidebar({ cta }: { cta?: PageBlock }) {
   return (
     <>
       <aside aria-label={`${label} sidebar`} className="hidden lg:block border-r border-line bg-canvas">
-        <div className="sticky top-[68px] h-[calc(100vh-68px)] overflow-y-auto px-4 py-6 flex flex-col gap-4">
+        <div className="sticky top-(--chrome-top) h-[calc(100vh-var(--chrome-top))] overflow-y-auto px-4 py-6 flex flex-col gap-4">
           <DocsSearch />
           <Tree />
           {cta && <WorkWithMe cta={cta} />}
         </div>
       </aside>
 
-      <div className="lg:hidden sticky top-[68px] z-30 border-b border-line bg-canvas/95 backdrop-blur-md">
+      <div className="lg:hidden sticky top-0 z-30 border-b border-line bg-canvas/95 backdrop-blur-md">
         <div className="px-5 sm:px-10 py-2.5 flex items-center gap-3">
           <button
             type="button"

@@ -3,8 +3,9 @@ import Link from "next/link";
 import PageTransition from "../../components/PageTransition";
 import DocsArticle from "../../components/docs/DocsArticle";
 import Callout from "../../components/docs/Callout";
-import WordReveal from "../../components/motion/WordReveal";
-import IntroFade from "../../components/motion/IntroFade";
+import DocsShell from "../../components/docs/DocsShell";
+import SubpageHero from "../../components/hero/SubpageHero";
+import { CourseModulesCard } from "../../components/hero/PageCards";
 import { StaggerGrid, StaggerItem } from "../../components/motion/StaggerGrid";
 import CourseCard, { type CourseCardData } from "../../components/training/CourseCard";
 import TrainingGrid from "../../components/training/TrainingGrid";
@@ -13,8 +14,9 @@ import AiToolsSection from "../../components/training/AiToolsSection";
 import TeamsBand from "../../components/training/TeamsBand";
 import { client } from "../../sanity/lib/client";
 import { trainingsQuery } from "../../sanity/lib/queries";
-import { getBlock, getInstitutes, getPage, getSiteSettings, getWorkshops } from "../../lib/content";
-import { buildMetadata } from "../../lib/site";
+import { getBlock, getHeroPerson, getInstitutes, getPage, getSiteSettings, getWorkshops } from "../../lib/content";
+import { buildMetadata, buildBreadcrumbJsonLd } from "../../lib/site";
+import JsonLd from "../../components/JsonLd";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPage("training");
@@ -31,14 +33,20 @@ const lead = "text-[15.5px] leading-[1.75] text-muted";
 // and the AI tools list are their own Sanity documents, and cohort courses
 // open for registration are "Training" documents.
 export default async function TrainingPage() {
-  const [courses, page, workshops, institutes, settings]: [
+  const [courses, page, workshops, institutes, settings, person]: [
     CourseCardData[],
     Awaited<ReturnType<typeof getPage>>,
     Awaited<ReturnType<typeof getWorkshops>>,
     Awaited<ReturnType<typeof getInstitutes>>,
     Awaited<ReturnType<typeof getSiteSettings>>,
-  ] = await Promise.all([client.fetch(trainingsQuery), getPage("training"), getWorkshops(), getInstitutes(), getSiteSettings()]);
-  const headline = page.title ?? "";
+    Awaited<ReturnType<typeof getHeroPerson>>,
+  ] = await Promise.all([client.fetch(trainingsQuery), getPage("training"), getWorkshops(), getInstitutes(), getSiteSettings(), getHeroPerson()]);
+  const c = page.circuit;
+  // The hero card's workshop: the Circuit hero's "Featured workshop", else the first one.
+  const featuredSlug: string | null = c?.featuredWorkshop?._ref
+    ? await client.fetch(`*[_id == $id][0].slug.current`, { id: c.featuredWorkshop._ref })
+    : null;
+  const featured = workshops.find((w) => w.slug === featuredSlug) ?? workshops[0];
   const workshopsBlock = getBlock(page, "workshops");
   const coursesBlock = getBlock(page, "courses");
   const institutesBlock = getBlock(page, "institutes");
@@ -46,82 +54,70 @@ export default async function TrainingPage() {
 
   return (
     <PageTransition>
-      <DocsArticle>
-        <header className="pb-10 border-b border-line flex flex-col gap-3.5">
-          <IntroFade className="flex flex-wrap items-center gap-2.5">
-            <span className="label-md inline-flex items-center h-[26px] px-2.5 rounded-md bg-[color-mix(in_srgb,var(--accent-blue)_14%,transparent)] text-primary">
-              {page.eyebrow}
-            </span>
-            {page.tagline && <span className="text-[13px] text-muted">{page.tagline}</span>}
-          </IntroFade>
-          <WordReveal as="h1" className="m-0 text-[40px] leading-[44px] sm:text-[56px] sm:leading-[60px] font-semibold tracking-[-0.035em]">
-            {headline}
-          </WordReveal>
-          <IntroFade as="p" after={headline} step={1} className="m-0 text-[17px] leading-[27px] text-muted max-w-[600px]">
-            {page.intro}
-          </IntroFade>
-          {page.ctas?.length ? (
-            <IntroFade after={headline} step={2} className="mt-3 flex flex-wrap gap-3">
-              {page.ctas.map((c, i) => (
-                <a key={c.href} href={c.href} className={`paw-btn ${i === 0 ? "paw-btn--primary" : "paw-btn--secondary"}`}>
-                  {c.label}
-                </a>
-              ))}
-            </IntroFade>
-          ) : null}
-        </header>
+      <JsonLd data={buildBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Courses", path: "/training" }])} />
+      <main>
+        <SubpageHero
+          id="training"
+          circuit={c}
+          person={person}
+          fallbackTitle={page.title}
+          card={c && featured && <CourseModulesCard circuit={c} workshop={featured} />}
+        />
+        <DocsShell as="div">
+            <DocsArticle>
+              <div className="flex flex-col gap-14">
+                <section id="free" className="flex flex-col gap-5 scroll-mt-28">
+                  <div className="flex flex-col gap-2">
+                    <h2 id="workshops" className={h2}>
+                      {workshopsBlock?.title}
+                    </h2>
+                    {workshopsBlock?.text && <p className={lead}>{workshopsBlock.text}</p>}
+                  </div>
+                  <TrainingGrid workshops={workshops} />
+                </section>
 
-        <div className="mt-10 flex flex-col gap-14">
-          <section className="flex flex-col gap-5">
-            <div className="flex flex-col gap-2">
-              <h2 id="workshops" className={h2}>
-                {workshopsBlock?.title}
-              </h2>
-              {workshopsBlock?.text && <p className={lead}>{workshopsBlock.text}</p>}
-            </div>
-            <TrainingGrid workshops={workshops} />
-          </section>
+                <section className="flex flex-col gap-5">
+                  <h2 id="courses" className={h2}>
+                    {coursesBlock?.title}
+                  </h2>
+                  {courses.length === 0 ? (
+                    <div className="border border-line rounded-2xl p-8 text-center bg-card">
+                      <p className="text-muted">No courses open for registration right now — check back soon.</p>
+                    </div>
+                  ) : (
+                    <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                      {courses.map((c) => (
+                        <StaggerItem key={c.slug}>
+                          <CourseCard course={c} />
+                        </StaggerItem>
+                      ))}
+                    </StaggerGrid>
+                  )}
+                </section>
 
-          <section className="flex flex-col gap-5">
-            <h2 id="courses" className={h2}>
-              {coursesBlock?.title}
-            </h2>
-            {courses.length === 0 ? (
-              <div className="border border-line rounded-2xl p-8 text-center bg-card">
-                <p className="text-muted">No courses open for registration right now — check back soon.</p>
+                <section className="flex flex-col gap-5">
+                  <div className="flex flex-col gap-2">
+                    <h2 id="institutes" className={h2}>
+                      {institutesBlock?.title}
+                    </h2>
+                    {institutesBlock?.text && <p className={lead}>{institutesBlock.text}</p>}
+                  </div>
+                  <InstituteCarousel items={institutes} />
+                </section>
+
+                <AiToolsSection tools={settings.aiTools} block={getBlock(page, "ai-tools")} />
+
+                <TeamsBand block={getBlock(page, "teams")} />
+
+                {helpBlock && (
+                  <Callout title={helpBlock.title ?? ""}>
+                    {helpBlock.ctas?.[0] && <Link href={helpBlock.ctas[0].href}>{helpBlock.ctas[0].label}</Link>} {helpBlock.text}
+                  </Callout>
+                )}
               </div>
-            ) : (
-              <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                {courses.map((c) => (
-                  <StaggerItem key={c.slug}>
-                    <CourseCard course={c} />
-                  </StaggerItem>
-                ))}
-              </StaggerGrid>
-            )}
-          </section>
-
-          <section className="flex flex-col gap-5">
-            <div className="flex flex-col gap-2">
-              <h2 id="institutes" className={h2}>
-                {institutesBlock?.title}
-              </h2>
-              {institutesBlock?.text && <p className={lead}>{institutesBlock.text}</p>}
-            </div>
-            <InstituteCarousel items={institutes} />
-          </section>
-
-          <AiToolsSection tools={settings.aiTools} block={getBlock(page, "ai-tools")} />
-
-          <TeamsBand block={getBlock(page, "teams")} />
-
-          {helpBlock && (
-            <Callout title={helpBlock.title ?? ""}>
-              {helpBlock.ctas?.[0] && <Link href={helpBlock.ctas[0].href}>{helpBlock.ctas[0].label}</Link>} {helpBlock.text}
-            </Callout>
-          )}
-        </div>
-      </DocsArticle>
+            </DocsArticle>
+        </DocsShell>
+      </main>
     </PageTransition>
   );
 }

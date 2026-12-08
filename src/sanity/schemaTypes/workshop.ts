@@ -1,5 +1,6 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { cardImageField, cardImageMetaField } from "./cardImage";
+import { seoDescriptionField, seoTitleField } from "./seoFields";
 
 // A workshop or multi-format course shown on /training, /training/<slug>,
 // the home page and the AI Enablement portfolio. Cohort courses with
@@ -33,6 +34,7 @@ export default defineType({
     { name: "outline", title: "Outline" },
     { name: "programs", title: "Programs" },
     { name: "resources", title: "Downloads" },
+    { name: "seo", title: "SEO" },
   ],
   orderings: [{ title: "Display order", name: "order", by: [{ field: "order", direction: "asc" }] }],
   fields: [
@@ -224,6 +226,8 @@ export default defineType({
         }),
       ],
     }),
+    seoTitleField("seo"),
+    seoDescriptionField("seo"),
   ],
   preview: { select: { title: "title", subtitle: "category" } },
 });

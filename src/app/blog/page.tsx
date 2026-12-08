@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import Nav from "../../components/Nav";
 import PageTransition from "../../components/PageTransition";
 import SiteFooter from "../../components/SiteFooter";
-import SectionHeading from "../../components/ui/SectionHeading";
+import SubpageHero from "../../components/hero/SubpageHero";
+import { LatestReviewCard, type LatestVideo } from "../../components/hero/PageCards";
 import BlogExplorer from "../../components/blog/BlogExplorer";
 import { client } from "../../sanity/lib/client";
-import { blogPostsQuery } from "../../sanity/lib/queries";
-import { buildMetadata } from "../../lib/site";
-import { getPage } from "../../lib/content";
+import { blogPostsQuery, videosQuery } from "../../sanity/lib/queries";
+import { buildMetadata, buildBreadcrumbJsonLd } from "../../lib/site";
+import { getHeroPerson, getPage } from "../../lib/content";
 import { toBlogView, type BlogListPost } from "../../lib/blog-kinds";
+import JsonLd from "../../components/JsonLd";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPage("blog");
@@ -18,21 +19,23 @@ export async function generateMetadata(): Promise<Metadata> {
 export const revalidate = 60;
 
 export default async function BlogPage() {
-  const [posts, page]: [BlogListPost[], Awaited<ReturnType<typeof getPage>>] = await Promise.all([client.fetch(blogPostsQuery), getPage("blog")]);
+  const [posts, page, videos, person]: [BlogListPost[], Awaited<ReturnType<typeof getPage>>, LatestVideo[], Awaited<ReturnType<typeof getHeroPerson>>] =
+    await Promise.all([client.fetch(blogPostsQuery), getPage("blog"), client.fetch(videosQuery), getHeroPerson()]);
+  const c = page.circuit;
 
   return (
     <PageTransition className="min-h-screen">
-      <Nav />
+      <JsonLd data={buildBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }])} />
       <main>
-        <section className="w-full">
+        <SubpageHero
+          id="blog"
+          circuit={c}
+          person={person}
+          fallbackTitle={page.title}
+          card={c && <LatestReviewCard circuit={c} post={posts[0]} video={videos[0]} />}
+        />
+        <section id="latest" className="w-full scroll-mt-24">
           <div className="max-w-[1280px] mx-auto px-5 sm:px-10 pt-16 sm:pt-20 pb-24 sm:pb-28">
-            <SectionHeading
-              level="page"
-              eyebrow={page.eyebrow ?? ""}
-              title={page.title ?? ""}
-              description={page.intro}
-              align="start"
-            />
 
             {posts.length === 0 ? (
               <div className="border border-line rounded-2xl p-10 text-center">

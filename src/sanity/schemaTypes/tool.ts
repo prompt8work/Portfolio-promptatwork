@@ -3,6 +3,7 @@ import { cardImageField, cardImageMetaField } from "./cardImage";
 import { diagramsField } from "./processDiagram";
 import { diagramPlacements } from "./diagramPlacements";
 import { engineeringAreasField } from "./engineeringArea";
+import { seoDescriptionField, seoTitleField } from "./seoFields";
 
 // PRD §66 (base schema) + §24 (Tool Explorer detail fields), evolved per
 // Docs/development-plan/04.1-ai-lab-content-tools.md into a Tool Research &
@@ -134,6 +135,8 @@ export default defineType({
       of: [{ type: "reference", to: [{ type: "project" }, { type: "tool" }, { type: "prompt" }, { type: "experiment" }, { type: "automation" }, { type: "blog" }, { type: "training" }] }],
     }),
     defineField({ name: "publishedAt", type: "datetime" }),
+    seoTitleField(),
+    seoDescriptionField(),
   ],
   preview: {
     select: { title: "name", subtitle: "category", media: "logo" },

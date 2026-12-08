@@ -5,7 +5,8 @@ import Reveal from "../motion/Reveal";
 import Tag from "../paw/Tag";
 
 // "Meet the instructor" (New-Instructor board). Replaces the old About me
-// section and keeps its #about anchor, which /about redirects to. All copy
+// section. The #about anchor (/about redirects to it) is on its rail
+// wrapper in src/app/page.tsx, so it works on phones too. All copy
 // is the Home page document's "Meet the instructor" group.
 const chipTones = ["blue", "violet", "neutral"] as const;
 
@@ -16,8 +17,7 @@ export default async function Instructor() {
 
   return (
     <section
-      id="about"
-      className="w-full scroll-mt-20"
+      className="w-full"
       style={{ background: "radial-gradient(40% 60% at 15% 50%, color-mix(in srgb, var(--accent-blue) 14%, transparent), transparent 70%)" }}
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-8 py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-[minmax(0,520px)_minmax(0,1fr)] gap-12 lg:gap-20 items-center">

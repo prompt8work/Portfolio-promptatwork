@@ -71,7 +71,7 @@ export default function Thumb({
     <div data-theme="dark" className={`paw-thumb paw-thumb--${variant} ${className}`} style={{ aspectRatio: aspect }}>
       {image && (
         <>
-          <Image src={image} alt="" fill sizes={sizes} className="object-cover" />
+          <Image src={image} alt="" aria-hidden="true" fill sizes={sizes} className="object-cover" />
           {(kicker || word || children) && <div className="paw-thumb__scrim" aria-hidden="true" />}
         </>
       )}

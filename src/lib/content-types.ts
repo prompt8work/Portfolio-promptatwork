@@ -73,8 +73,36 @@ export type HomePage = {
   contentHeading: SectionHeading;
   linkedinTitle: string;
   linkedinText: string;
+  circuit?: CircuitHero;
 };
 export type SectionHeading = { eyebrow?: string; title?: string };
+
+/** The circuit hero's words (schemaTypes/circuitHero.ts). Empty fields are left out of the page. */
+export type CircuitHero = {
+  headline: string;
+  headlineAccent?: string;
+  sub?: string;
+  ctas?: Cta[];
+  stats?: { _key?: string; value?: string; label?: string; shortValue?: string; shortLabel?: string }[];
+  wordLead?: string;
+  wordAccent?: string;
+  stageLabels?: string[];
+  proofLabel?: string;
+  proofNames?: string[];
+  proofLink?: { label?: string; href?: string };
+  cardTitle?: string;
+  cardKicker?: string;
+  cardBadge?: string;
+  cardFootnote?: string;
+  cardProgress?: number;
+  featuredWorkshop?: { _ref: string };
+  mobileSub?: string;
+  mobileStepEyebrow?: string;
+  mobileStepTitle?: string;
+  railSections?: { _key?: string; label?: string; short?: string }[];
+  connectTitle?: string;
+  connectText?: string;
+};
 
 export type PageBlock = {
   _key?: string;
@@ -98,6 +126,7 @@ export type Page = {
   seoTitle?: string;
   seoDescription?: string;
   seoKeywords?: string[];
+  circuit?: CircuitHero;
 };
 
 export type CoverLetter = {
@@ -134,6 +163,8 @@ export type TrainingProgram = {
   blocks: TimelineBlock[];
 };
 export type Workshop = {
+  seoTitle?: string;
+  seoDescription?: string;
   slug: string;
   category: TrainingCategory;
   title: string;
@@ -197,6 +228,9 @@ export type ProjectListItem = {
 };
 
 export type ProjectDetail = ProjectListItem & {
+  /** Optional search title and description (Sanity "SEO title" / "SEO description"). */
+  seoTitle?: string;
+  seoDescription?: string;
   overview?: string;
   problem?: string;
   context?: string;
@@ -233,6 +267,9 @@ export type ExperimentListItem = {
 };
 
 export type ExperimentDetail = {
+  /** Optional search title and description (Sanity "SEO title" / "SEO description"). */
+  seoTitle?: string;
+  seoDescription?: string;
   slug: string;
   title: string;
   status?: ExperimentStatus | null;
@@ -265,6 +302,9 @@ export type PromptListItem = {
 };
 
 export type PromptDetail = {
+  /** Optional search title and description (Sanity "SEO title" / "SEO description"). */
+  seoTitle?: string;
+  seoDescription?: string;
   slug: string;
   title: string;
   cardImage?: string;
@@ -292,6 +332,9 @@ export type AutomationListItem = {
 };
 
 export type AutomationDetail = {
+  /** Optional search title and description (Sanity "SEO title" / "SEO description"). */
+  seoTitle?: string;
+  seoDescription?: string;
   slug: string;
   title: string;
   cardImage?: string;

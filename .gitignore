@@ -76,3 +76,6 @@ design/stitch_promptatwork_ai_hub.zip
 # sees a symlink as a file.
 /Docs/content-drafts
 /Docs/backups
+
+# Circuit-hero design references and phase demos — kept locally, like the Stitch exports
+design/promptatwork-hero-redesign/
