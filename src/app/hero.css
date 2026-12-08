@@ -69,6 +69,12 @@
   stroke-dashoffset: 100;
   animation: ch-draw 2.8s cubic-bezier(0.4, 0, 0.2, 1) 1.5s forwards;
 }
+.ch-wire-tail {
+  fill: none;
+  stroke-width: 1.3;
+  opacity: 0;
+  animation: ch-fade 0.6s ease-out 4.2s forwards;
+}
 .ch-sweep {
   transform-box: fill-box;
   transform-origin: left center;
@@ -296,6 +302,7 @@
     transform: none !important;
   }
   .ch-node,
+  .ch-wire-tail,
   .ch-lbl,
   .ch-bloom,
   .ch-pop,
@@ -341,17 +348,35 @@
   background: var(--hero-bg);
   border-bottom: 1px solid var(--border-subtle);
 }
+/* The wrap spans the whole hero so every block can be placed against the
+   same three measures, at any window width:
+   --ch-edge    the page margin: 32px, or the edge of a centred 1216px
+                column on wide screens (the old 1280px box less its padding).
+   --ch-text-x  where the words start: never left of the circuit column
+                (the dot field ends at 112px) plus a 24px gap.
+   --ch-text-w  how wide the words may run: up to 680px, but always 40px
+                short of the card, so text never runs under it.
+   The circuit itself is drawn 1:1 (HeroCircuit), so these hold. */
 .ch-hero-wrap {
+  --ch-edge: max(32px, calc((100% - 1216px) / 2));
+  --ch-circuit-end: 136px;
+  --ch-text-x: max(var(--ch-circuit-end), var(--ch-edge));
+  --ch-card-w: 476px;
+  --ch-card-gap: 40px;
+  --ch-text-w: min(680px, calc(100% - var(--ch-text-x) - var(--ch-edge)));
   position: relative;
-  max-width: 1280px;
   height: 100%;
-  margin: 0 auto;
-  padding: 0 32px;
+}
+.ch-hero-wrap:has(.ch-card-pos) {
+  --ch-text-w: min(
+    680px,
+    calc(100% - var(--ch-text-x) - var(--ch-edge) - var(--ch-card-w) - var(--ch-card-gap))
+  );
 }
 .ch-inline-nav {
   position: absolute;
   top: 26px;
-  right: 32px;
+  right: var(--ch-edge);
   z-index: 3;
   display: flex;
   align-items: center;
@@ -374,11 +399,11 @@
 }
 .ch-top {
   position: absolute;
-  left: 32px;
+  left: var(--ch-text-x);
   top: 0;
   z-index: 2;
   height: 440px;
-  width: min(680px, calc(100% - 64px));
+  width: var(--ch-text-w);
   padding-bottom: 40px;
   display: flex;
   flex-direction: column;
@@ -387,8 +412,10 @@
 }
 .ch-h1 {
   margin: 0;
-  font-size: 54px;
-  line-height: 60px;
+  /* Steps down from 54px as the window narrows, so the headline keeps to
+     two lines in the narrower column. */
+  font-size: clamp(44px, 4vw, 54px);
+  line-height: 1.11;
   font-weight: var(--hero-h1-weight);
   letter-spacing: -0.035em;
   color: var(--hero-h1);
@@ -402,25 +429,25 @@
 }
 .ch-below {
   position: absolute;
-  left: 32px;
+  left: var(--ch-text-x);
   top: 572px;
   z-index: 2;
-  width: min(660px, calc(100% - 64px));
+  width: min(660px, var(--ch-text-w));
   display: flex;
   flex-direction: column;
   gap: 30px;
 }
 .ch-card-pos {
   position: absolute;
-  right: 32px;
+  right: var(--ch-edge);
   top: 440px;
   z-index: 2;
-  width: 476px;
+  width: var(--ch-card-w);
   transform: translateY(-50%);
 }
 @media (max-width: 1360px) {
-  .ch-card-pos {
-    width: 440px;
+  .ch-hero-wrap {
+    --ch-card-w: 440px;
   }
 }
 

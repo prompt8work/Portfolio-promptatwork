@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { BEADS, BUS_X, LINE_Y, STAGES, STUBS, tracePath } from "./circuitPaths";
+import { BEADS, BUS_X, CANVAS_W, LINE_Y, STAGES, STUBS, tracePath } from "./circuitPaths";
 
 /**
  * The desktop circuit (context file §6): five stage traces flow into one
@@ -14,12 +14,16 @@ export default function HeroCircuit({ id, labels, word }: { id: string; labels: 
   const stop = (color: string, opacity?: string): CSSProperties => ({ stopColor: `var(${color})`, ...(opacity ? { stopOpacity: opacity } : {}) });
 
   return (
+    // Drawn 1:1 with CSS pixels at every window width (never scaled), so the
+    // line stays at y 440 where the hero's text and card are placed. The
+    // canvas is wider than any screen; the hero clips what doesn't fit.
     <svg
-      viewBox="0 0 1440 860"
-      preserveAspectRatio="xMinYMin slice"
+      viewBox={`0 0 ${CANVAS_W} 860`}
+      width={CANVAS_W}
+      height={860}
       role="img"
       aria-label={`Five stages, ${labels.join(", ").toLowerCase()}, flow into one line, which writes the word ${word.join("")}`}
-      className="absolute inset-0 w-full h-full block"
+      className="absolute left-0 top-0 block max-w-none"
     >
       <defs>
         <linearGradient id={ref("ink")} x1={BUS_X} y1="0" x2="720" y2="0" gradientUnits="userSpaceOnUse">
@@ -87,6 +91,8 @@ export default function HeroCircuit({ id, labels, word }: { id: string; labels: 
       ))}
 
       <path className="ch-wire" d={`M${BUS_X} ${LINE_Y} L 1440 ${LINE_Y}`} pathLength={100} stroke={url("wire")} />
+      {/* Past 1440px the line carries on to the screen edge, fading in once the pen has finished. */}
+      <path className="ch-wire-tail" d={`M1440 ${LINE_Y} L ${CANVAS_W} ${LINE_Y}`} stroke={url("wire")} />
       {BEADS.map(([d, dur]) => (
         <path
           key={d}

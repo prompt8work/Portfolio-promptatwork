@@ -2,8 +2,12 @@
 // file §6). Pure functions and constants only, so the check script
 // (scripts/check-hero-paths.ts) can import them without React.
 //
-// The SVG uses viewBox 0 0 1440 860 with preserveAspectRatio "xMinYMin
-// slice": coordinates stay 1:1 with CSS pixels up to 1440px wide.
+// The design is drawn on a 1440 × 860 frame. The SVG is rendered 1:1 with
+// CSS pixels at every window width (it is never scaled), on a canvas
+// CANVAS_W wide so the line reaches the edge of wide screens.
+
+/** Width of the SVG canvas in px; wider than any screen the hero shows on. */
+export const CANVAS_W = 3840;
 
 /** y of the horizon line every block is positioned against. */
 export const LINE_Y = 440;
