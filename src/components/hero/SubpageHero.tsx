@@ -4,7 +4,7 @@ import PageHero, { HeroRailIntro, type HeroPerson } from "./PageHero";
 import { RailLayout, RailSection } from "./Rail";
 
 /**
- * The circuit hero for Courses, AI Lab and Blog. Desktop: the hero with the
+ * The circuit hero for Courses, AI Lab, Blog and Portfolio. Desktop: the hero with the
  * page's card on the line. Phones/tablets: the hero, then a short rail with
  * the buttons, proof line and the card as step 01 (context file §10).
  * Without circuit words in Sanity it falls back to a plain h1, so the page

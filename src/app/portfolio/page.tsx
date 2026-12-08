@@ -4,12 +4,13 @@ import Link from "next/link";
 import { ArrowRight, Code, GraduationCap } from "lucide-react";
 import PageTransition from "../../components/PageTransition";
 import SiteFooter from "../../components/SiteFooter";
-import IntroFade from "../../components/motion/IntroFade";
+import SubpageHero from "../../components/hero/SubpageHero";
+import { PortfolioProfilesCard } from "../../components/hero/PageCards";
 import { StaggerGrid, StaggerItem } from "../../components/motion/StaggerGrid";
 import { TagList } from "../../components/paw/Tag";
 import { getPortfolioProfiles, getPortfolioSettings, portfolioPath } from "../../lib/portfolio";
 import { buildMetadata, buildBreadcrumbJsonLd } from "../../lib/site";
-import { getPage, getSiteSettings } from "../../lib/content";
+import { getHeroPerson, getPage } from "../../lib/content";
 import JsonLd from "../../components/JsonLd";
 
 export const revalidate = 60;
@@ -21,39 +22,33 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const icons = [Code, GraduationCap];
 
-// Portfolio overview (Page-Portfolio board, header): the two Sanity
-// portfolio profiles side by side, the first one highlighted. The board's
-// featured case study, projects, process, stack and institutes sections
-// already live on each profile page, so they aren't repeated here.
+// Portfolio overview: the circuit hero (words from the page's "circuit"
+// field in Sanity, card listing the two profiles), then the two Sanity
+// portfolio profiles side by side, the first one highlighted. The featured
+// case study, projects, process, stack and institutes live on each profile
+// page, so they aren't repeated here.
 export default async function PortfolioPage() {
-  const [profiles, settings, site] = await Promise.all([getPortfolioProfiles(), getPortfolioSettings(), getSiteSettings()]);
+  const [profiles, settings, page, person] = await Promise.all([
+    getPortfolioProfiles(),
+    getPortfolioSettings(),
+    getPage("portfolio"),
+    getHeroPerson(),
+  ]);
+  const c = page.circuit;
 
   return (
     <PageTransition className="relative min-h-screen overflow-x-hidden">
       <JsonLd data={buildBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Portfolio", path: "/portfolio" }])} />
-      <main
-        style={{
-          background:
-            "radial-gradient(45% 60% at 85% 0%, color-mix(in srgb, var(--accent-violet) 18%, transparent), transparent 70%), radial-gradient(35% 50% at 0% 10%, color-mix(in srgb, var(--accent-blue) 14%, transparent), transparent 70%)",
-        }}
-      >
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-8 pt-14 pb-20 lg:pt-20 grid grid-cols-1 lg:grid-cols-[1fr_1.25fr] gap-12 lg:gap-16 items-start">
-          <div className="flex flex-col gap-5 lg:sticky lg:top-28">
-            <IntroFade as="p" className="paw-section-head__eyebrow m-0">
-              {(settings?.landingEyebrow ?? "Portfolio").toUpperCase()} · {site.personName.toUpperCase()}
-            </IntroFade>
-            <IntroFade step={1}>
-              <h1 className="m-0 text-[40px] leading-[44px] sm:text-[56px] sm:leading-[60px] font-semibold tracking-[-0.035em]">
-                {settings?.landingTitle ?? "Portfolio"}
-              </h1>
-            </IntroFade>
-            {settings?.landingIntro && (
-              <IntroFade as="p" step={2} className="m-0 text-lg leading-7 text-muted max-w-[520px]">
-                {settings.landingIntro}
-              </IntroFade>
-            )}
-          </div>
-
+      <main>
+        <SubpageHero
+          id="portfolio"
+          circuit={c}
+          person={person}
+          fallbackTitle={settings?.landingTitle ?? "Portfolio"}
+          card={c && <PortfolioProfilesCard circuit={c} profiles={profiles} />}
+        />
+        <section id="profiles" className="w-full scroll-mt-24">
+          <div className="max-w-[1280px] mx-auto px-5 sm:px-10 pt-16 sm:pt-20 pb-24 sm:pb-28">
           <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {profiles.map((p, i) => {
               const Icon = icons[i % icons.length];
@@ -68,7 +63,7 @@ export default async function PortfolioPage() {
                         src={p.heroImage.url}
                         alt={p.heroImage.alt ?? p.title}
                         fill
-                        sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
+                        sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw"
                         className="object-cover object-[50%_20%] transition duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
                       />
                     </div>
@@ -91,7 +86,8 @@ export default async function PortfolioPage() {
               );
             })}
           </StaggerGrid>
-        </div>
+          </div>
+        </section>
       </main>
       <SiteFooter />
     </PageTransition>
