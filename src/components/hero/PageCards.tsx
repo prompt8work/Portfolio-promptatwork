@@ -4,9 +4,10 @@ import { ArrowRight, Download, Play } from "lucide-react";
 import type { CircuitHero, Workshop } from "../../lib/content-types";
 import { aiLabSections } from "../../lib/navigation";
 import { trainingPath } from "../../lib/trainings";
+import { portfolioPath } from "../../lib/portfolio";
 import HeroCardShell, { WellStep } from "./HeroCardShell";
 
-// The right-hand hero cards for Courses, AI Lab and Blog (context file §7).
+// The right-hand hero cards for Courses, AI Lab, Blog and Portfolio (context file §7).
 // Each card's content comes from Sanity: the featured workshop, the AI Lab
 // segments, the newest post and video. Title, kicker and pill are the
 // page's Circuit hero fields.
@@ -99,6 +100,30 @@ export function LatestReviewCard({ circuit, post, video }: { circuit: CircuitHer
           </span>
         </Link>
       )}
+    </HeroCardShell>
+  );
+}
+
+export type PortfolioProfileRow = { slug: string; title: string; profileTags?: string[] };
+
+/** Portfolio: the two profiles in the well, each a row into its profile page. */
+export function PortfolioProfilesCard({ circuit, profiles }: { circuit: CircuitHero; profiles: PortfolioProfileRow[] }) {
+  return (
+    <HeroCardShell title={circuit.cardTitle} kicker={circuit.cardKicker} badge={circuit.cardBadge}>
+      <div className="ch-well" data-theme="dark">
+        <ul className="m-0 p-0 list-none flex flex-col gap-0.5" aria-label="Portfolio profiles">
+          {profiles.map((p) => (
+            <WellStep
+              key={p.slug}
+              label={p.title}
+              meta={p.profileTags?.slice(0, 2).join(" · ")}
+              status="OPEN"
+              href={portfolioPath(p.slug)}
+            />
+          ))}
+        </ul>
+      </div>
+      {circuit.cardFootnote && <p className="m-0 text-[13px] leading-5 text-muted">{circuit.cardFootnote}</p>}
     </HeroCardShell>
   );
 }
