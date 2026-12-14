@@ -450,6 +450,39 @@
     --ch-card-w: 440px;
   }
 }
+/* Large screens: the hero is designed on a 1440 × 860 frame in fixed px, so
+   on a big monitor it stayed 860px tall and laptop-sized, leaving an empty
+   band below it. Zoom scales the whole hero (circuit, text, card, links)
+   as one piece, and unlike transform: scale it also scales the hero's
+   height in the page flow, so nothing overlaps. Each step needs both the
+   width and the height, so a wide but short window is not zoomed past what
+   fits. All the px measures above stay correct: they are read in the
+   hero's own (zoomed) units. */
+@media (min-width: 1600px) and (min-height: 940px) {
+  .ch-hero {
+    zoom: 1.1;
+  }
+}
+@media (min-width: 1800px) and (min-height: 1030px) {
+  .ch-hero {
+    zoom: 1.2;
+  }
+}
+@media (min-width: 2100px) and (min-height: 1200px) {
+  .ch-hero {
+    zoom: 1.4;
+  }
+}
+@media (min-width: 2400px) and (min-height: 1370px) {
+  .ch-hero {
+    zoom: 1.6;
+  }
+}
+@media (min-width: 3000px) and (min-height: 1700px) {
+  .ch-hero {
+    zoom: 2;
+  }
+}
 
 /* --- Card shell (§7) ------------------------------------------------------ */
 .ch-glass {
