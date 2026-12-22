@@ -45,6 +45,10 @@ const ctas = (prefix: string, items: ReturnType<typeof cta>[]) => keyed(prefix, 
 // ---------- 5. portfolio profile ----------
 
 const PROFILE_ID = "portfolio-ai-enablement-officer";
+
+// Renamed courses: the old draft is deleted (it was never published).
+// 22 Dec 2026: the "Build once, sell many" course no longer names its tool stack, slug included.
+const retiredDrafts = ["workshop-headless-web-apps-with-sanity"];
 const SITE_ID = "site-settings";
 
 // Shared by every course page and this profile (Site settings → Training method).
@@ -59,7 +63,7 @@ const profileFields = {
   // 5.15 SEO
   seoTitle: "AI Enablement Coach & Corporate AI Training in Indore — Niharika Dhande | PromptAtWork",
   summary:
-    "Hands-on AI, GenAI, AI-DLC, no-code and low-code training for corporates, colleges and schools: Claude, Gemini, ChatGPT, n8n, Sanity and more. Indore, India.",
+    "Hands-on AI, GenAI, AI-DLC, no-code and low-code training for corporates, colleges and schools: Claude, Gemini, ChatGPT, n8n and more. Indore, India.",
 
   // 5.1 hero + name card (heroImage and heroLogos kept)
   heroEyebrow: "AI Training • AI Enablement • AI-DLC • Corporates · Colleges · Schools",
@@ -100,7 +104,7 @@ const profileFields = {
       { title: "Low-code AI Trainings", description: "Automate repeat work and build simple agents with n8n, Make, Zapier, Power Automate and Google AI Studio.", segments: ["corporates", "colleges"], type: "Low-code", tone: "green" , course: courseRef("no-code-ai-agents-automation") },
       { title: "AI Enablement Programmes", description: "Department-wise, monthly or bi-weekly programmes that move a whole company onto AI, with prompt libraries and usage rules.", segments: ["corporates"], type: "Code + no-code", tone: "green" , course: courseRef("ai-at-work-for-every-team") },
       { title: "AI-DLC Trainings", description: "AI-Driven Development Lifecycle: requirements, design, build, test and docs with AI agents and human sign-off, using BMAD and spec-driven methods.", segments: ["corporates", "colleges"], type: "Code", tone: "cyan" , course: courseRef("claude-code-and-ai-dlc") },
-      { title: "Web Apps & Headless CMS", description: "Build web apps fast with independent frontend and backend and Sanity as a headless CMS — build once, sell to many clients.", segments: ["corporates", "colleges"], type: "Code", tone: "cyan" , course: courseRef("headless-web-apps-with-sanity") },
+      { title: "Web Apps & Headless CMS", description: "Build web apps fast with independent frontend and backend and a headless CMS — build once, sell to many clients.", segments: ["corporates", "colleges"], type: "Code", tone: "cyan" , course: courseRef("build-once-sell-many-headless-web-apps") },
       { title: "Developer Careers with AI", description: "Resume, portfolio website, GitHub and LinkedIn built and run with GenAI, MCPs and connectors for better job reach.", segments: ["colleges", "corporates"], type: "Code + no-code", tone: "violet" , course: courseRef("developer-career-kit") },
       { title: "Institutional Collaborations", description: "Cohort lectures, industry-readiness programmes and curriculum design for training institutes and engineering colleges.", segments: ["colleges"], type: "Code + no-code", tone: "violet" , course: courseRef("industry-ready-genai-colleges") },
       { title: "AI Foundations for Schools", description: "Classes 5–12: what AI is, how it learns from data, and safe use of AI tools — from unplugged activities to no-code and basic code.", segments: ["schools"], type: "No-code + basic code", tone: "green" , course: courseRef("ai-foundations-for-schools") },
@@ -123,7 +127,7 @@ const profileFields = {
       { label: "AI-DLC", tools: ["BMAD Method", "Spec-driven development", "Jira agents", "Shared Claude projects", "Git"] },
       { label: "Agents & RAG", tools: ["LangChain", "LangGraph", "CrewAI", "AutoGen", "Langflow", "LangSmith", "FastMCP", "Groq", "Vector databases"] },
       { label: "No-code & low-code automation", tools: ["n8n", "Make", "Zapier", "Power Automate"] },
-      { label: "Web, CMS & careers", tools: ["Sanity (headless CMS)", "Next.js", "React", "FastAPI", "Supabase", "Vercel", "GitHub", "LinkedIn"] },
+      { label: "Web & careers", tools: ["Headless CMS", "GitHub", "LinkedIn"] },
     ]),
   },
 
@@ -394,7 +398,7 @@ const newCourses: NewCourse[] = [
     description: "Build the automations you now pay someone for: lead follow-ups, reports, content and website updates. Learners build working flows in n8n, Make, Zapier and Power Automate, connected to AI.",
     highlights: ["1-day workshop or 4-week cohort", "Build 3+ working automations", "No coding needed"],
     idealFor: ["Operations", "Marketing", "Founders", "Freelancers"],
-    tags: ["n8n", "Make", "Zapier", "Power Automate", "Google AI Studio", "Sanity"],
+    tags: ["n8n", "Make", "Zapier", "Power Automate", "Google AI Studio"],
     modules: [
       { title: "Think in workflows", note: "No code needed", modules: ["Find the repeat work worth automating", "Triggers, actions and data between apps", "Where AI fits inside a flow"] },
       { title: "Build", note: "Low-code", modules: ["Email and lead follow-up flow", "Report and summary flow", "Content and website update flow with a headless CMS", "Simple AI agent with tools", "Error handling and monitoring"] },
@@ -402,15 +406,15 @@ const newCourses: NewCourse[] = [
     formats: ["Workshop · 1 day", "Cohort · 4 weeks"],
   },
   {
-    slug: "headless-web-apps-with-sanity", order: 40, tone: "cyan", coverVariant: 4,
-    title: "Build Once, Sell Many: Headless Web Apps with Sanity", coverTitle: "Build once, *sell many*", category: "Technical", segments: ["corporates", "colleges"],
-    description: "Build full web applications fast with AI-assisted coding — not only static sites. Frontend and backend stay independent and Sanity is the headless CMS, so one build plugs into different backends and is sold to many clients.",
+    slug: "build-once-sell-many-headless-web-apps", order: 40, tone: "cyan", coverVariant: 4,
+    title: "Build Once, Sell Many: Headless Web Applications with a CMS", coverTitle: "Build once, *sell many*", category: "Technical", segments: ["corporates", "colleges"],
+    description: "Build full web applications fast with AI-assisted coding — not only static sites. Frontend and backend stay independent and a headless CMS holds the content, so one build plugs into different backends and is sold to many clients.",
     highlights: ["2-day workshop or 6-week cohort", "Frontend and backend kept independent", "A reusable, sellable app template"],
     idealFor: ["Freelancers", "Developers", "Small agencies", "Final-year students"],
-    tags: ["Claude Code", "Next.js", "React", "Sanity", "FastAPI", "Supabase", "Vercel"],
+    tags: ["Headless CMS", "AI-assisted coding", "Frontend", "Backend", "APIs", "Cloud deploy"],
     modules: [
-      { title: "Architecture", note: "Plan before you code", modules: ["Why headless: content, frontend and backend as separate parts", "Content modelling in Sanity", "API contracts so any backend can plug in", "AI-assisted coding workflow with Claude Code"] },
-      { title: "Build & ship", note: "Code", modules: ["Next.js frontend from Sanity content", "Backend with FastAPI or Supabase", "Swap the backend without touching the frontend", "Forms, auth and SEO basics", "Deploy on Vercel with preview builds", "Re-skin the same app for a second client"] },
+      { title: "Architecture", note: "Plan before you code", modules: ["Why headless: content, frontend and backend as separate parts", "Content modelling in a headless CMS", "API contracts so any backend can plug in", "AI-assisted coding workflow"] },
+      { title: "Build & ship", note: "Code", modules: ["Frontend built from CMS content", "Backend services and database", "Swap the backend without touching the frontend", "Forms, auth and SEO basics", "Deploy with preview builds", "Re-skin the same app for a second client"] },
     ],
     formats: ["Workshop · 2 days", "Cohort · 6 weeks, 2 sessions a week"],
     outcome: "A working, deployed web app template you can reuse and sell.",
@@ -421,7 +425,7 @@ const newCourses: NewCourse[] = [
     description: "Build an ATS-ready resume, a portfolio website, a GitHub profile recruiters read, and a LinkedIn presence run with GenAI, MCPs and connectors — so the right jobs and clients find you.",
     highlights: ["1-day workshop or 4-week cohort", "Resume + portfolio site + GitHub + LinkedIn", "LinkedIn with MCPs and connectors"],
     idealFor: ["Students", "Job seekers", "Developers", "Trainers and freelancers"],
-    tags: ["Claude", "ChatGPT", "GitHub", "LinkedIn", "MCP", "Sanity", "Vercel"],
+    tags: ["Claude", "ChatGPT", "GitHub", "LinkedIn", "MCP"],
     modules: [
       { title: "Get found", note: "No code needed", modules: ["Read a job description like a recruiter", "ATS-ready resume written with AI, in your own voice", "LinkedIn headline, About and Featured that match your target role", "A content plan you can keep up"] },
       { title: "Show your work", note: "Low-code + code", modules: ["Portfolio website on a headless CMS, deployed free", "GitHub profile README and pinned project repos", "Case studies with diagrams, not just code", "LinkedIn posting with AI, MCPs and connectors", "Weekly job-reach routine"] },
@@ -521,6 +525,7 @@ async function main() {
     ...newCourses.map((c) => `workshop-${c.slug}`),
     "institute-brand-concepts",
     SITE_ID,
+    ...retiredDrafts,
   ];
   const all = ids.flatMap((id) => [id, `drafts.${id}`]);
   const docs: SanityDocument[] = await client.fetch(`*[_id in $all]`, { all });
@@ -573,6 +578,13 @@ async function main() {
     if (byId.has(doc._id) || byId.has(doc._id.replace("drafts.", ""))) console.log(`replace ${doc._id}`);
     else console.log(`create  ${doc._id}`);
     tx.createOrReplace(doc);
+  }
+  for (const id of retiredDrafts) {
+    if (byId.has(id)) throw new Error(`${id} is published; unpublish it in Studio first`);
+    if (byId.has(`drafts.${id}`)) {
+      tx.delete(`drafts.${id}`);
+      console.log(`delete  drafts.${id}`);
+    }
   }
   tx.createOrReplace(brandConcepts);
   {
