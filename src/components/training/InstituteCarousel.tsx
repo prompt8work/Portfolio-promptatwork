@@ -27,7 +27,7 @@ export default function InstituteCarousel({ items }: { items: InstituteSlide[] }
           key={it.name}
           className="paw-glass w-full max-w-[760px] mx-auto rounded-2xl p-5 flex flex-col sm:flex-row gap-5 text-left select-none"
         >
-          {it.logo?.url && (
+          {it.logo?.url ? (
             <div className="grid place-items-center shrink-0 w-full sm:w-[176px] h-[72px] rounded-xl border border-line bg-white px-4 py-2">
               <Image
                 src={it.logo.url}
@@ -38,6 +38,11 @@ export default function InstituteCarousel({ items }: { items: InstituteSlide[] }
                 sizes="176px"
                 draggable={false}
               />
+            </div>
+          ) : (
+            // No logo uploaded yet: the name in a muted plate of the same size.
+            <div className="grid place-items-center shrink-0 w-full sm:w-[176px] h-[72px] rounded-xl border border-line bg-surface-container px-4 py-2 text-center text-sm font-semibold text-muted">
+              {it.name}
             </div>
           )}
           <div className="min-w-0 flex flex-col gap-1.5">

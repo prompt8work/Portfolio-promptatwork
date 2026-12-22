@@ -153,15 +153,19 @@ export type ModuleGroup = { _key?: string; title: string; note?: string; modules
 export type TrainingProgram = {
   _key?: string;
   name: string;
-  mode: string;
-  schedule: string;
-  duration: string;
-  sessions: string;
-  projects: string;
-  summary: string;
-  columns: [string, string, string];
-  blocks: TimelineBlock[];
+  // Only name is required in Studio; short formats (e.g. "Workshop · 1 day")
+  // have no schedule or timeline.
+  mode?: string;
+  schedule?: string;
+  duration?: string;
+  sessions?: string;
+  projects?: string;
+  summary?: string;
+  columns?: [string, string, string];
+  blocks?: TimelineBlock[];
 };
+export type Segment = "corporates" | "colleges" | "schools";
+
 export type Workshop = {
   seoTitle?: string;
   seoDescription?: string;
@@ -176,7 +180,9 @@ export type Workshop = {
   description: string;
   idealFor: string[];
   image?: string;
-  sessionFormat?: { heading?: string; intro?: string; parts: SessionPart[]; outcome: string };
+  sessionFormat?: { heading?: string; intro?: string; parts?: SessionPart[]; outcome?: string };
+  /** corporates | colleges | schools */
+  segments?: Segment[];
   programs?: TrainingProgram[];
   timelinesIntro?: string;
   modules?: ModuleGroup[];

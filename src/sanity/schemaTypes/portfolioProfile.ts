@@ -1,5 +1,6 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { seoDescriptionField, seoTitleField } from "./seoFields";
+import { segmentOptions } from "./workshop";
 
 // One document per portfolio page (/portfolio/[slug]): "AI Solutions
 // Engineer" for engineering audiences and "AI Enablement Officer &
@@ -56,6 +57,9 @@ const sectionHead = [
   defineField({ name: "anchorId", type: "string", description: "Optional link target, e.g. workshops → /portfolio/…#workshops" }),
 ];
 
+const tones = { list: ["green", "cyan", "violet"] };
+const iconOptions = { list: ["code", "graduation", "document", "shield", "target"] };
+
 const section = (name: string, title: string, fields: ReturnType<typeof defineField>[], group = "sections") =>
   defineField({
     name,
@@ -104,7 +108,98 @@ export default defineType({
     { ...strings("profileTags", "Profile card tags"), group: "hero" },
     { ...ctas("profileCtas", "Profile card buttons"), group: "hero" },
 
+    defineField({
+      name: "heroStats",
+      title: "Stats strip",
+      type: "array",
+      group: "hero",
+      description: "Row of numbers under the hero. Up to 5.",
+      validation: (r) => r.max(5),
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "heroStat",
+          fields: [
+            defineField({ name: "value", type: "string", description: "e.g. 500+", validation: (r) => r.required() }),
+            defineField({ name: "label", type: "string", validation: (r) => r.required() }),
+          ],
+          preview: { select: { title: "value", subtitle: "label" } },
+        }),
+      ],
+    }),
+
+    section("trainingCategories", "Training categories", [
+      defineField({
+        name: "items",
+        type: "array",
+        of: [
+          defineArrayMember({
+            type: "object",
+            name: "trainingCategory",
+            fields: [
+              defineField({ name: "title", type: "string", validation: (r) => r.required() }),
+              defineField({ name: "description", type: "text", rows: 2 }),
+              defineField({ name: "segments", type: "array", of: [{ type: "string" }], options: { list: segmentOptions, layout: "grid" } }),
+              defineField({
+                name: "type",
+                type: "string",
+                options: { list: ["Code", "Low-code", "No-code", "Code + no-code", "No-code + basic code"] },
+              }),
+              defineField({ name: "icon", type: "string", options: iconOptions }),
+              defineField({ name: "tone", type: "string", options: tones, initialValue: "green" }),
+            ],
+            preview: { select: { title: "title", subtitle: "type" } },
+          }),
+        ],
+      }),
+    ]),
+
+    section("toolGroups", "Tools I teach", [
+      defineField({
+        name: "groups",
+        type: "array",
+        of: [
+          defineArrayMember({
+            type: "object",
+            name: "toolGroup",
+            fields: [defineField({ name: "label", type: "string", validation: (r) => r.required() }), strings("tools")],
+            preview: { select: { title: "label" } },
+          }),
+        ],
+      }),
+      defineField({ name: "moreLabel", type: "string", description: 'Last chip, dashed, e.g. "and more"' }),
+    ]),
+
+    section("formats", "Ways to work together", [
+      defineField({
+        name: "items",
+        type: "array",
+        description: "Shortest to longest.",
+        of: [
+          defineArrayMember({
+            type: "object",
+            name: "engagementFormat",
+            fields: [
+              defineField({ name: "title", type: "string", validation: (r) => r.required() }),
+              defineField({ name: "duration", type: "string" }),
+              defineField({ name: "bestFor", title: "Best for", type: "string" }),
+              defineField({ name: "youGet", title: "You get", type: "string" }),
+            ],
+            preview: { select: { title: "title", subtitle: "duration" } },
+          }),
+        ],
+      }),
+      defineField({ name: "note", type: "string", description: "Centred line under the cards" }),
+    ]),
+
     section("offerings", "Offerings (workshops / solutions)", [
+      defineField({
+        name: "courses",
+        title: "Courses on this page",
+        type: "array",
+        of: [defineArrayMember({ type: "reference", to: [{ type: "workshop" }] })],
+        description: "Training profiles only: the courses shown here, in course order. Empty shows every course.",
+      }),
       defineField({
         name: "items",
         type: "array",
@@ -310,6 +405,8 @@ export default defineType({
     ]),
 
     section("experience", "Experience", [
+      defineField({ name: "hideEarlierRoles", type: "boolean", description: "Hide the shared 'Earlier roles' list on this page", initialValue: false }),
+      ctaField("footLink", "Link under the timeline"),
       defineField({
         name: "roles",
         type: "array",
@@ -329,6 +426,28 @@ export default defineType({
           }),
         ],
       }),
+    ]),
+
+    section("services", "Services (this page only)", [
+      defineField({
+        name: "items",
+        type: "array",
+        description: "Replaces the shared services from Portfolio settings on this page. Empty uses the shared ones.",
+        of: [
+          defineArrayMember({
+            type: "object",
+            name: "serviceCard",
+            fields: [
+              defineField({ name: "title", type: "string", validation: (r) => r.required() }),
+              defineField({ name: "description", type: "text", rows: 2 }),
+              defineField({ name: "here", title: "You are here", type: "boolean", initialValue: false }),
+              ctaField("link"),
+            ],
+            preview: { select: { title: "title", subtitle: "link.label" } },
+          }),
+        ],
+      }),
+      ctaField("footLink", "Link under the cards"),
     ]),
 
     section("whyMe", "Why me", [

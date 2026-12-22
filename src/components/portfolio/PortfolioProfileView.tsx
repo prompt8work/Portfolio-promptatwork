@@ -1,16 +1,11 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import {
-  CodeXml,
-  FileText,
-  GraduationCap,
-  ShieldCheck,
-  Target,
-} from "lucide-react";
 import IntroFade from "../motion/IntroFade";
 import Reveal from "../motion/Reveal";
 import AiLabProjects from "./AiLabProjects";
 import OfferingsGrid from "./OfferingsGrid";
+import TrainingCategories from "./TrainingCategories";
+import { FormatsLadder, StatsStrip, ToolGroupList, whyIcons } from "./TrainingSections";
 import InstituteCarousel from "../training/InstituteCarousel";
 import {
   Band,
@@ -37,14 +32,6 @@ import {
 // One template for both portfolio profiles. Sections render in a fixed
 // order and only when they have content; the striped background
 // alternates across whichever sections are present.
-
-const whyIcons = {
-  code: CodeXml,
-  graduation: GraduationCap,
-  document: FileText,
-  shield: ShieldCheck,
-  target: Target,
-};
 
 const nodeTone = {
   plain: "border-outline-variant bg-surface-container-lowest/70",
@@ -306,8 +293,11 @@ export default function PortfolioProfileView({
   settings,
   aiLabProjects,
   personName,
+  segmentFilters = false,
 }: {
   p: PortfolioProfile;
+  /** Training profiles: filter courses by segment and Code / No-code. */
+  segmentFilters?: boolean;
   settings: PortfolioSettings | null;
   /** From Site settings: the name on the profile card. */
   personName: string;
@@ -319,12 +309,42 @@ export default function PortfolioProfileView({
   const add = (id: string | undefined, node: ReactNode, plain = false) =>
     sections.push({ id: id ?? "", node, plain });
 
+  if (p.trainingCategories?.items?.length) {
+    add(
+      p.trainingCategories.anchorId ?? "categories",
+      <>
+        <SectionHead {...p.trainingCategories} />
+        <TrainingCategories items={p.trainingCategories.items} />
+      </>,
+    );
+  }
+
+  if (p.toolGroups?.groups?.length) {
+    add(
+      p.toolGroups.anchorId ?? "tools",
+      <>
+        <SectionHead {...p.toolGroups} />
+        <ToolGroupList tools={p.toolGroups} />
+      </>,
+    );
+  }
+
+  if (p.formats?.items?.length) {
+    add(
+      p.formats.anchorId ?? "formats",
+      <>
+        <SectionHead {...p.formats} />
+        <FormatsLadder formats={p.formats} />
+      </>,
+    );
+  }
+
   if (p.offerings?.items?.length) {
     add(
       p.offerings.anchorId ?? "offerings",
       <>
         <SectionHead {...p.offerings} />
-        <OfferingsGrid items={p.offerings.items} />
+        <OfferingsGrid items={p.offerings.items} segmentFilters={segmentFilters} />
       </>,
     );
   }
@@ -401,7 +421,7 @@ export default function PortfolioProfileView({
       p.audience.anchorId ?? "who",
       <>
         <SectionHead {...p.audience} />
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className={`grid gap-5 md:grid-cols-2 ${p.audience.panels.length >= 4 ? "xl:grid-cols-4" : ""}`}>
           {p.audience.panels.map((pa) => (
             <Reveal key={pa._key} className={`${card} p-[26px]`}>
               {pa.eyebrow && <span className={eyebrow}>{pa.eyebrow}</span>}
@@ -487,7 +507,7 @@ export default function PortfolioProfileView({
   }
 
   if (p.experience?.roles?.length) {
-    const earlier = settings?.earlierRoles ?? [];
+    const earlier = p.experience.hideEarlierRoles ? [] : (settings?.earlierRoles ?? []);
     const dotBase =
       "absolute top-1.5 -left-[27px] h-3 w-3 rounded-full border-2 border-primary";
     add(
@@ -548,11 +568,52 @@ export default function PortfolioProfileView({
           items={settings?.credentials}
           className="mt-[30px] justify-center"
         />
+        {p.experience.footLink?.label && (
+          <div className="mt-6 text-center">
+            <CtaButton cta={p.experience.footLink} />
+          </div>
+        )}
       </>,
     );
   }
 
-  if (settings?.services?.length) {
+  if (p.services?.items?.length) {
+    const sv = p.services;
+    const items = sv.items ?? [];
+    const cols = items.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3";
+    add(
+      sv.anchorId ?? "services",
+      <>
+        <SectionHead
+          eyebrow={sv.eyebrow ?? settings?.servicesEyebrow}
+          title={sv.title ?? settings?.servicesTitle}
+          intro={sv.intro ?? settings?.servicesIntro}
+        />
+        <div className={`grid gap-4 md:grid-cols-2 ${cols}`}>
+          {items.map((s) => (
+            <Reveal
+              key={s._key}
+              className={`${card} flex flex-col p-[26px] ${s.here ? "border-primary shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--primary)_25%,transparent)]" : ""}`}
+            >
+              {s.here && (
+                <span className="mb-2 self-start rounded-md bg-primary/[0.12] px-2 py-0.5 text-xs font-semibold text-primary">
+                  You are here
+                </span>
+              )}
+              <h3 className="mb-2 text-[19px] font-semibold text-ink">{s.title}</h3>
+              {s.description && <p className={`mb-3.5 flex-1 text-[15px] ${muted}`}>{s.description}</p>}
+              {!s.here && <CtaButton cta={s.link?.label ? { ...s.link, style: s.link.style ?? "link" } : undefined} />}
+            </Reveal>
+          ))}
+        </div>
+        {sv.footLink?.label && (
+          <div className="mt-6 text-center">
+            <CtaButton cta={sv.footLink} />
+          </div>
+        )}
+      </>,
+    );
+  } else if (settings?.services?.length) {
     add(
       "services",
       <>
@@ -681,6 +742,7 @@ export default function PortfolioProfileView({
   return (
     <>
       <Hero p={p} personName={personName} />
+      {!!p.heroStats?.length && <StatsStrip stats={p.heroStats} />}
       {sections.map((s) => {
         const alt = !s.plain && stripe++ % 2 === 0;
         return (

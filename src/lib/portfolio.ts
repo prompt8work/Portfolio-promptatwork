@@ -1,4 +1,5 @@
 import { client } from "../sanity/lib/client";
+import type { Segment } from "./content-types";
 import {
   portfolioAiLabProjectsQuery,
   portfolioProfileBySlugQuery,
@@ -34,7 +35,13 @@ export type Offering = {
   href?: string;
   /** Generated or hand-made cover image; replaces the gradient banner. */
   image?: string;
+  /** Trainings: corporates | colleges | schools. */
+  segments?: Segment[];
 };
+
+export type Tone = "cyan" | "green" | "violet";
+export type WhyIcon = "code" | "graduation" | "document" | "shield" | "target";
+export type { Segment };
 
 export type DiagramNode = { _key: string; title: string; detail?: string; tone?: "plain" | "source" | "core" | "output" };
 
@@ -56,7 +63,26 @@ export type PortfolioProfile = {
   profileRole?: string;
   profileTags?: string[];
   profileCtas?: Cta[];
+  heroStats?: { _key: string; value: string; label: string }[];
+  trainingCategories?: SectionHead & {
+    items?: {
+      _key: string;
+      title: string;
+      description?: string;
+      segments?: Segment[];
+      type?: string;
+      icon?: WhyIcon;
+      tone?: Tone;
+    }[];
+  };
+  toolGroups?: SectionHead & { groups?: { _key: string; label: string; tools?: string[] }[]; moreLabel?: string };
+  formats?: SectionHead & {
+    note?: string;
+    items?: { _key: string; title: string; duration?: string; bestFor?: string; youGet?: string }[];
+  };
   offerings?: SectionHead & { items?: Offering[] };
+  /** Training profiles: slugs of the published courses picked in Studio. */
+  courseSlugs?: (string | null)[] | null;
   featuredProject?: {
     eyebrow?: string;
     title?: string;
@@ -90,9 +116,16 @@ export type PortfolioProfile = {
   };
   experience?: SectionHead & {
     roles?: { _key: string; role: string; company: string; period: string; major?: boolean; highlights?: string[] }[];
+    hideEarlierRoles?: boolean;
+    footLink?: Cta;
+  };
+  /** This page's own service cards; replaces Portfolio settings' services. */
+  services?: SectionHead & {
+    items?: { _key: string; title: string; description?: string; here?: boolean; link?: Cta }[];
+    footLink?: Cta;
   };
   whyMe?: SectionHead & {
-    items?: { _key: string; icon?: "code" | "graduation" | "document" | "shield" | "target"; title: string; description?: string }[];
+    items?: { _key: string; icon?: WhyIcon; title: string; description?: string }[];
   };
   ctaBand?: { title?: string; text?: string; ctas?: Cta[] };
   faq?: SectionHead & { items?: { _key: string; question: string; answer: string; link?: Cta }[] };

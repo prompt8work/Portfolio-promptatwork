@@ -732,3 +732,11 @@
   }
   .blog-html .sources ul { list-style: none; padding-left: 0; gap: 0.4rem; }
 }
+
+/* Portfolio pages: hero buttons such as "See training formats" glide to
+   their section; off for people who ask for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.smooth-anchors) {
+    scroll-behavior: smooth;
+  }
+}

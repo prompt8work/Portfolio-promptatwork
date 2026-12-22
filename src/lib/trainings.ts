@@ -44,6 +44,7 @@ export function trainingToOffering(t: Workshop, link?: Cta): Offering {
     footText: t.idealFor.join(" • "),
     href: trainingPath(t.slug),
     image: t.image,
+    segments: t.segments,
     link,
   };
 }

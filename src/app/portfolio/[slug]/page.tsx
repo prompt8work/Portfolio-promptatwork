@@ -5,7 +5,7 @@ import PortfolioProfileView from "../../../components/portfolio/PortfolioProfile
 import SiteFooter from "../../../components/SiteFooter";
 import { getAiLabProjects, getPortfolioProfile, getPortfolioSettings, getPortfolioSlugs, portfolioPath } from "../../../lib/portfolio";
 import { buildMetadata } from "../../../lib/site";
-import { buildFaqJsonLd } from "../../../lib/seo";
+import { buildFaqJsonLd, buildTrainingServiceJsonLd } from "../../../lib/seo";
 import JsonLd from "../../../components/JsonLd";
 import { trainingToOffering } from "../../../lib/trainings";
 import { getInstitutes, getSiteSettings, getWorkshops } from "../../../lib/content";
@@ -55,10 +55,14 @@ export default async function PortfolioProfilePage({ params }: { params: Promise
   ]);
   if (!profile) notFound();
 
+  // "Courses on this page" in Studio picks the courses; none picked shows all.
+  const picked = profile.courseSlugs?.filter(Boolean) ?? [];
+  const courses = picked.length ? trainings.filter((t) => picked.includes(t.slug)) : trainings;
+
   const view = trainingProfiles.has(slug)
     ? {
         ...profile,
-        offerings: { ...profile.offerings, items: trainings.map((t) => trainingToOffering(t, enquire)) },
+        offerings: { ...profile.offerings, items: courses.map((t) => trainingToOffering(t, enquire)) },
         institutes: { ...profile.institutes, items: institutes.map((it) => ({ _key: it.name, ...it })) },
       }
     : profile;
@@ -69,8 +73,24 @@ export default async function PortfolioProfilePage({ params }: { params: Promise
       className="relative min-h-screen overflow-x-hidden bg-[radial-gradient(900px_500px_at_10%_-10%,color-mix(in_srgb,var(--accent-blue)_14%,transparent),transparent_60%),radial-gradient(900px_600px_at_95%_5%,color-mix(in_srgb,var(--accent-violet)_10%,transparent),transparent_60%)]"
     >
       {profile.faq?.items?.length ? <JsonLd data={buildFaqJsonLd(profile.faq.items)} /> : null}
-      <main id="top">
-        <PortfolioProfileView p={view} settings={settings} aiLabProjects={aiLabProjects} personName={site.personName} />
+      {profile.trainingCategories?.items?.length ? (
+        <JsonLd
+          data={buildTrainingServiceJsonLd(site, {
+            name: profile.title,
+            description: profile.seoDescription || profile.summary,
+            path: portfolioPath(profile.slug),
+            serviceTypes: profile.trainingCategories.items.map((c) => c.title),
+          })}
+        />
+      ) : null}
+      <main id="top" className="smooth-anchors">
+        <PortfolioProfileView
+          p={view}
+          settings={settings}
+          aiLabProjects={aiLabProjects}
+          personName={site.personName}
+          segmentFilters={trainingProfiles.has(slug)}
+        />
       </main>
       <SiteFooter />
     </PageTransition>

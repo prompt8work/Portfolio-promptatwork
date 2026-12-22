@@ -121,9 +121,12 @@ function Terminal({ snippet }: { snippet?: string }) {
 export default function OfferingCard({
   o,
   linkCard = false,
+  showSegments = false,
 }: {
   o: Offering;
   linkCard?: boolean;
+  /** Show who the course is for (corporates / colleges / schools) as pills. */
+  showSegments?: boolean;
 }) {
   const stretched = linkCard && !!o.href;
   // A banner without an image would only repeat the title on a gradient, so
@@ -172,6 +175,15 @@ export default function OfferingCard({
           ))}
         </div>
       )}
+      {showSegments && !!o.segments?.length && (
+        <ul className="mb-3 flex flex-wrap gap-1.5" aria-label="For">
+          {o.segments.map((s) => (
+            <li key={s} className={`rounded-full border px-2.5 py-0.5 text-xs font-medium capitalize ${t.badge}`}>
+              {s}
+            </li>
+          ))}
+        </ul>
+      )}
       {o.description && <p className={`mb-4 flex-1 text-[15px] ${t.muted}`}>{o.description}</p>}
       {onArt && !!o.thumbTools?.length && (
         <div className="mb-4">
@@ -202,7 +214,9 @@ export function FilterPills({
   active,
   onSelect,
   className = "",
+  label = "Filter by category",
 }: {
+  label?: string;
   options: { key: string | null; label: string; href?: string }[];
   active: string | null;
   onSelect?: (key: string | null) => void;
@@ -214,7 +228,7 @@ export function FilterPills({
   const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
   return (
-    <div className={`flex flex-wrap gap-2 ${className}`} role="group" aria-label="Filter by category">
+    <div className={`flex flex-wrap gap-2 ${className}`} role="group" aria-label={label}>
       {options.map((opt) => {
         const isOn = active === opt.key;
         const cls = `${base} ${focus} ${isOn ? on : off}`;

@@ -95,6 +95,8 @@ export const portfolioProfileBySlugQuery = groq`
     "slug": slug.current,
     "heroImage": heroImage ${portfolioImage},
     "heroLogos": heroLogos[] ${portfolioImage},
+    // Training profiles: which courses to show (published ones only).
+    "courseSlugs": offerings.courses[]->slug.current,
     institutes { ..., "items": items[] { ..., "logo": logo ${portfolioImage} } }
   }
 `;

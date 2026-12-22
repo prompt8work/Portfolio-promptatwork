@@ -98,6 +98,30 @@ export function buildHomeJsonLd(s: SiteSettings) {
   };
 }
 
+// Person + Service for a training portfolio page: the site's Person entity
+// (full details live in the homepage graph, joined by @id) offering the
+// training categories the page shows. No review or rating markup.
+export function buildTrainingServiceJsonLd(
+  s: SiteSettings,
+  page: { name: string; description: string; path: string; serviceTypes: string[] },
+) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      { ...personRef(s), jobTitle: ["AI Enablement Coach", "AI Solutions Engineer"] },
+      {
+        "@type": "Service",
+        name: page.name,
+        description: page.description,
+        url: getCanonicalUrl(page.path),
+        provider: { "@id": personId },
+        areaServed: { "@type": "Country", name: s.address.countryName },
+        serviceType: page.serviceTypes,
+      },
+    ],
+  };
+}
+
 // FAQPage for any page that shows question-and-answer pairs on screen.
 // Answer engines (ChatGPT, Perplexity, Gemini) quote these directly, so
 // only pass questions the page visibly renders.

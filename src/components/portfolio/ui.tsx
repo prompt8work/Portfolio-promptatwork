@@ -72,7 +72,11 @@ export function SectionHead({ eyebrow: label, title, intro }: { eyebrow?: string
   return (
     <div className="mx-auto mb-10 max-w-[740px] text-center">
       {label && <span className={eyebrow}>{label}</span>}
-      {title && <h2 className="mt-2.5 mb-3 text-[clamp(26px,3.4vw,38px)] leading-tight font-bold tracking-tight text-ink">{title}</h2>}
+      {title && (
+        <h2 className="mt-2.5 mb-3 text-[clamp(26px,3.4vw,38px)] leading-tight font-bold tracking-tight text-ink">
+          <Highlight text={title} />
+        </h2>
+      )}
       {intro && <p className={`text-[17px] ${muted}`}>{intro}</p>}
     </div>
   );

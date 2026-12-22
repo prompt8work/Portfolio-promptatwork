@@ -13,6 +13,13 @@ export const trainingCategoryOptions = [
   { title: "Tech + non-tech", value: "Tech + non-tech" },
 ];
 
+/** Who a course is for; drives the segment filters on the AI Enablement page. */
+export const segmentOptions = [
+  { title: "Corporates", value: "corporates" },
+  { title: "Colleges", value: "colleges" },
+  { title: "Schools", value: "schools" },
+];
+
 const strings = () => ({ type: "array" as const, of: [{ type: "string" as const }] });
 
 const capstone = defineField({
@@ -88,6 +95,14 @@ export default defineType({
     defineField({ name: "highlights", ...strings(), group: "card" }),
     defineField({ name: "description", type: "text", rows: 3, validation: (r) => r.required(), group: "card" }),
     defineField({ name: "idealFor", title: "Ideal for", ...strings(), group: "card" }),
+    defineField({
+      name: "segments",
+      type: "array",
+      of: [{ type: "string" }],
+      options: { list: segmentOptions, layout: "grid" },
+      description: "Who it's for. Used by the segment filters on the AI Enablement page.",
+      group: "card",
+    }),
     { ...cardImageField, group: "card" },
     { ...cardImageMetaField, group: "card" },
 
