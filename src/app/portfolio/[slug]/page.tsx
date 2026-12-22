@@ -90,6 +90,7 @@ export default async function PortfolioProfilePage({ params }: { params: Promise
           aiLabProjects={aiLabProjects}
           personName={site.personName}
           segmentFilters={trainingProfiles.has(slug)}
+          trainingMethod={site.trainingMethod}
         />
       </main>
       <SiteFooter />

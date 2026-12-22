@@ -185,6 +185,24 @@ export default function OfferingCard({
         </ul>
       )}
       {o.description && <p className={`mb-4 flex-1 text-[15px] ${t.muted}`}>{o.description}</p>}
+      {showSegments && !stretched && o.href && !!o.outline?.length && (
+        <nav aria-label={`What ${o.title} covers`} className="mb-4">
+          <p className="mb-1.5 font-mono text-xs uppercase tracking-wider text-primary">What&apos;s covered</p>
+          <ul className="flex flex-col">
+            {o.outline.map((m) => (
+              <li key={m.href}>
+                <Link href={m.href} className={`flex items-baseline gap-2 py-1 text-[14px] ${t.title} ${t.titleLink}`}>
+                  <span aria-hidden className="text-primary">▸</span>
+                  {m.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link href={o.href} className="mt-1.5 inline-block text-[14px] font-semibold text-primary hover:underline">
+            Full plan &amp; TOC →
+          </Link>
+        </nav>
+      )}
       {onArt && !!o.thumbTools?.length && (
         <div className="mb-4">
           <Tools items={o.thumbTools} />

@@ -37,12 +37,23 @@ const client = createClient({ projectId, dataset, token, apiVersion: "2025-01-01
 
 type Seg = "corporates" | "colleges" | "schools";
 const keyed = <T extends object>(prefix: string, items: T[]) => items.map((it, i) => ({ _key: `${prefix}${i}`, ...it }));
+/** Weak reference to a course: several exist only as drafts until published. */
+const courseRef = (slug: string) => ({ _type: "reference", _ref: `workshop-${slug}`, _weak: true, _strengthenOnPublish: { type: "workshop" } });
 const cta = (label: string, href: string, style?: "primary" | "secondary" | "link") => ({ label, href, ...(style ? { style } : {}) });
 const ctas = (prefix: string, items: ReturnType<typeof cta>[]) => keyed(prefix, items.map((c) => ({ _type: "cta", ...c })));
 
 // ---------- 5. portfolio profile ----------
 
 const PROFILE_ID = "portfolio-ai-enablement-officer";
+const SITE_ID = "site-settings";
+
+// Shared by every course page and this profile (Site settings → Training method).
+const trainingMethod = {
+  title: "Practice-first, every session",
+  handsOn: 70,
+  theory: 30,
+  text: "About 70% of each session is hands-on practice and 30% is theory.",
+};
 
 const profileFields = {
   // 5.15 SEO
@@ -83,17 +94,17 @@ const profileFields = {
     title: "Ten ways I bring *AI* into a room",
     intro: "For corporates, colleges and schools. Each runs as a talk, a workshop, a cohort or a long-term programme.",
     items: keyed("tc", [
-      { title: "AI & Generative AI Trainings", description: "How LLMs work, prompt and context engineering, and using Claude, ChatGPT and Gemini well at work.", segments: ["corporates", "colleges"], type: "No-code", tone: "violet" },
-      { title: "AI Development Trainings", description: "Build with code: LLM APIs, RAG, AI agents, MCP servers and AI-assisted coding with Claude Code and Codex.", segments: ["corporates", "colleges"], type: "Code", tone: "cyan" },
-      { title: "No-code AI Trainings", description: "Get real work done with AI assistants, NotebookLM, Gamma, Gems and custom GPTs — no coding at all.", segments: ["corporates", "colleges", "schools"], type: "No-code", tone: "green" },
-      { title: "Low-code AI Trainings", description: "Automate repeat work and build simple agents with n8n, Make, Zapier, Power Automate and Google AI Studio.", segments: ["corporates", "colleges"], type: "Low-code", tone: "green" },
-      { title: "AI Enablement Programmes", description: "Department-wise, monthly or bi-weekly programmes that move a whole company onto AI, with prompt libraries and usage rules.", segments: ["corporates"], type: "Code + no-code", tone: "green" },
-      { title: "AI-DLC Trainings", description: "AI-Driven Development Lifecycle: requirements, design, build, test and docs with AI agents and human sign-off, using BMAD and spec-driven methods.", segments: ["corporates", "colleges"], type: "Code", tone: "cyan" },
-      { title: "Web Apps & Headless CMS", description: "Build web apps fast with independent frontend and backend and Sanity as a headless CMS — build once, sell to many clients.", segments: ["corporates", "colleges"], type: "Code", tone: "cyan" },
-      { title: "Developer Careers with AI", description: "Resume, portfolio website, GitHub and LinkedIn built and run with GenAI, MCPs and connectors for better job reach.", segments: ["colleges", "corporates"], type: "Code + no-code", tone: "violet" },
-      { title: "Institutional Collaborations", description: "Cohort lectures, industry-readiness programmes and curriculum design for training institutes and engineering colleges.", segments: ["colleges"], type: "Code + no-code", tone: "violet" },
-      { title: "AI Foundations for Schools", description: "Classes 5–12: what AI is, how it learns from data, and safe use of AI tools — from unplugged activities to no-code and basic code.", segments: ["schools"], type: "No-code + basic code", tone: "green" },
-    ] satisfies { title: string; description: string; segments: Seg[]; type: string; tone: string }[]),
+      { title: "AI & Generative AI Trainings", description: "How LLMs work, prompt and context engineering, and using Claude, ChatGPT and Gemini well at work.", segments: ["corporates", "colleges"], type: "No-code", tone: "violet" , course: courseRef("ai-at-work-for-every-team") },
+      { title: "AI Development Trainings", description: "Build with code: LLM APIs, RAG, AI agents, MCP servers and AI-assisted coding with Claude Code and Codex.", segments: ["corporates", "colleges"], type: "Code", tone: "cyan" , course: courseRef("generative-ai-engineer-program") },
+      { title: "No-code AI Trainings", description: "Get real work done with AI assistants, NotebookLM, Gamma, Gems and custom GPTs — no coding at all.", segments: ["corporates", "colleges", "schools"], type: "No-code", tone: "green" , course: courseRef("ai-at-work-for-every-team") },
+      { title: "Low-code AI Trainings", description: "Automate repeat work and build simple agents with n8n, Make, Zapier, Power Automate and Google AI Studio.", segments: ["corporates", "colleges"], type: "Low-code", tone: "green" , course: courseRef("no-code-ai-agents-automation") },
+      { title: "AI Enablement Programmes", description: "Department-wise, monthly or bi-weekly programmes that move a whole company onto AI, with prompt libraries and usage rules.", segments: ["corporates"], type: "Code + no-code", tone: "green" , course: courseRef("ai-at-work-for-every-team") },
+      { title: "AI-DLC Trainings", description: "AI-Driven Development Lifecycle: requirements, design, build, test and docs with AI agents and human sign-off, using BMAD and spec-driven methods.", segments: ["corporates", "colleges"], type: "Code", tone: "cyan" , course: courseRef("claude-code-and-ai-dlc") },
+      { title: "Web Apps & Headless CMS", description: "Build web apps fast with independent frontend and backend and Sanity as a headless CMS — build once, sell to many clients.", segments: ["corporates", "colleges"], type: "Code", tone: "cyan" , course: courseRef("headless-web-apps-with-sanity") },
+      { title: "Developer Careers with AI", description: "Resume, portfolio website, GitHub and LinkedIn built and run with GenAI, MCPs and connectors for better job reach.", segments: ["colleges", "corporates"], type: "Code + no-code", tone: "violet" , course: courseRef("developer-career-kit") },
+      { title: "Institutional Collaborations", description: "Cohort lectures, industry-readiness programmes and curriculum design for training institutes and engineering colleges.", segments: ["colleges"], type: "Code + no-code", tone: "violet" , course: courseRef("industry-ready-genai-colleges") },
+      { title: "AI Foundations for Schools", description: "Classes 5–12: what AI is, how it learns from data, and safe use of AI tools — from unplugged activities to no-code and basic code.", segments: ["schools"], type: "No-code + basic code", tone: "green" , course: courseRef("ai-foundations-for-schools") },
+    ] satisfies { title: string; description: string; segments: Seg[]; type: string; tone: string; course: ReturnType<typeof courseRef> }[]),
   },
 
   // 5.4 tools
@@ -114,6 +125,23 @@ const profileFields = {
       { label: "No-code & low-code automation", tools: ["n8n", "Make", "Zapier", "Power Automate"] },
       { label: "Web, CMS & careers", tools: ["Sanity (headless CMS)", "Next.js", "React", "FastAPI", "Supabase", "Vercel", "GitHub", "LinkedIn"] },
     ]),
+  },
+
+  // Trainings as per requirement (added 22 Dec 2026, from Niharika's brief)
+  customTraining: {
+    anchorId: "custom",
+    eyebrow: "Custom training",
+    title: "Trainings *as per your requirement*",
+    intro: "Institutions and SMEs: share your TOC and training requirements, and I'll customise the training and deliver it to match.",
+    forWho: ["Institutions", "SMEs"],
+    areas: ["FDE (Forward Deployed Engineering)", "AI Engineering", "AI Enablement", "AI-DLC", "Anything else you need"],
+    steps: keyed("cs", [
+      { title: "Share your TOC and requirements", text: "Send the topics, outcomes and level you need, and who the learners are." },
+      { title: "I customise the training", text: "Modules, tools and format are shaped around your TOC." },
+      { title: "I deliver it, practice-first", text: "On-site in India or online, with most of every session spent hands-on." },
+    ]),
+    showMethod: true,
+    cta: { label: "Send your requirements", href: "/contact", style: "primary" },
   },
 
   // 5.5 formats
@@ -492,6 +520,7 @@ async function main() {
     ...existingCourses.map((c) => c.id),
     ...newCourses.map((c) => `workshop-${c.slug}`),
     "institute-brand-concepts",
+    SITE_ID,
   ];
   const all = ids.flatMap((id) => [id, `drafts.${id}`]);
   const docs: SanityDocument[] = await client.fetch(`*[_id in $all]`, { all });
@@ -546,6 +575,18 @@ async function main() {
     tx.createOrReplace(doc);
   }
   tx.createOrReplace(brandConcepts);
+  {
+    const draftId = `drafts.${SITE_ID}`;
+    if (!byId.has(draftId)) {
+      const pub = byId.get(SITE_ID);
+      if (!pub) throw new Error(`${SITE_ID} not found`);
+      const { _rev: r, ...rest } = pub;
+      void r;
+      tx.createIfNotExists({ ...rest, _id: draftId });
+    }
+    tx.patch(draftId, (p) => p.set({ trainingMethod }));
+    console.log(`patch   ${draftId}  trainingMethod=${trainingMethod.handsOn}/${trainingMethod.theory}`);
+  }
   console.log(`create  ${brandConcepts._id}`);
   console.log(`courses on page: ${allCourseIds.map((c) => c.id.replace("workshop-", "")).join(", ")}`);
 

@@ -36,6 +36,8 @@ export type SiteSettings = {
   services: string[];
   llmsTxt: string;
   aiTools: AiToolGroup[];
+  /** Practice vs theory split, shown on course pages and the training profile. */
+  trainingMethod?: { title?: string; handsOn?: number; theory?: number; text?: string };
 };
 
 export type HomePage = {

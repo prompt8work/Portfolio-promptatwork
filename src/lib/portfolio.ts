@@ -37,6 +37,8 @@ export type Offering = {
   image?: string;
   /** Trainings: corporates | colleges | schools. */
   segments?: Segment[];
+  /** Trainings: the course's module groups, each linking to its place in the course outline. */
+  outline?: { title: string; href: string }[];
 };
 
 export type Tone = "cyan" | "green" | "violet";
@@ -73,7 +75,17 @@ export type PortfolioProfile = {
       type?: string;
       icon?: WhyIcon;
       tone?: Tone;
+      /** Linked course, resolved by the query (published courses only). */
+      course?: { slug: string; title: string } | null;
     }[];
+  };
+  /** "Trainings as per requirement": custom work from the client's own TOC. */
+  customTraining?: SectionHead & {
+    forWho?: string[];
+    areas?: string[];
+    steps?: { _key: string; title: string; text?: string }[];
+    showMethod?: boolean;
+    cta?: Cta;
   };
   toolGroups?: SectionHead & { groups?: { _key: string; label: string; tools?: string[] }[]; moreLabel?: string };
   formats?: SectionHead & {

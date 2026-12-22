@@ -5,7 +5,8 @@ import Reveal from "../motion/Reveal";
 import AiLabProjects from "./AiLabProjects";
 import OfferingsGrid from "./OfferingsGrid";
 import TrainingCategories from "./TrainingCategories";
-import { FormatsLadder, StatsStrip, ToolGroupList, whyIcons } from "./TrainingSections";
+import { CustomTrainingPanel, FormatsLadder, StatsStrip, ToolGroupList, whyIcons } from "./TrainingSections";
+import type { SiteSettings } from "../../lib/content-types";
 import InstituteCarousel from "../training/InstituteCarousel";
 import {
   Band,
@@ -294,8 +295,11 @@ export default function PortfolioProfileView({
   aiLabProjects,
   personName,
   segmentFilters = false,
+  trainingMethod,
 }: {
   p: PortfolioProfile;
+  /** From Site settings: the hands-on / theory split. */
+  trainingMethod?: SiteSettings["trainingMethod"];
   /** Training profiles: filter courses by segment and Code / No-code. */
   segmentFilters?: boolean;
   settings: PortfolioSettings | null;
@@ -345,6 +349,17 @@ export default function PortfolioProfileView({
       <>
         <SectionHead {...p.offerings} />
         <OfferingsGrid items={p.offerings.items} segmentFilters={segmentFilters} />
+      </>,
+    );
+  }
+
+  const ct = p.customTraining;
+  if (ct && (ct.title || ct.areas?.length || ct.steps?.length)) {
+    add(
+      ct.anchorId ?? "custom",
+      <>
+        <SectionHead {...ct} />
+        <CustomTrainingPanel custom={ct} method={trainingMethod} />
       </>,
     );
   }

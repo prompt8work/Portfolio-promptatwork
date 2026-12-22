@@ -1,5 +1,6 @@
 import type { Cta, Offering } from "./portfolio";
 import type { TrainingCategory, Workshop } from "./content";
+import { slugify } from "./slugify";
 
 // Helpers for the workshops & courses. The content itself (titles, outlines,
 // programs, timelines, institutes) is in Sanity — "Workshop / course" and
@@ -45,6 +46,7 @@ export function trainingToOffering(t: Workshop, link?: Cta): Offering {
     href: trainingPath(t.slug),
     image: t.image,
     segments: t.segments,
+    outline: t.modules?.filter((g) => g.title).map((g) => ({ title: g.title, href: `${trainingPath(t.slug)}#${slugify(g.title)}` })),
     link,
   };
 }

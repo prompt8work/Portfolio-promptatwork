@@ -13,8 +13,22 @@ export default defineType({
     { name: "brand", title: "Brand & footer" },
     { name: "seo", title: "SEO & structured data" },
     { name: "tools", title: "AI tools" },
+    { name: "training", title: "Training method" },
   ],
   fields: [
+    defineField({
+      name: "trainingMethod",
+      title: "Training method",
+      type: "object",
+      group: "training",
+      description: "How sessions split between practice and theory. Shown on course pages and the training profile.",
+      fields: [
+        defineField({ name: "title", type: "string", description: "e.g. Practice-first, every session" }),
+        defineField({ name: "handsOn", title: "Hands-on %", type: "number", validation: (r) => r.min(0).max(100) }),
+        defineField({ name: "theory", title: "Theory %", type: "number", validation: (r) => r.min(0).max(100) }),
+        defineField({ name: "text", type: "text", rows: 2 }),
+      ],
+    }),
     defineField({ name: "personName", title: "Name", type: "string", group: "person", validation: (r) => r.required() }),
     defineField({ name: "personNameCaps", title: "Name (capitals, for documents)", type: "string", group: "person" }),
     defineField({ name: "personAlternateNames", title: "Alternate names", type: "array", of: [{ type: "string" }], group: "person" }),

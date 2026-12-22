@@ -1,9 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import type { PortfolioProfile, Segment } from "../../lib/portfolio";
 import { FilterPills } from "../offerings/OfferingCard";
 import { segmentLabels } from "./OfferingsGrid";
+import { trainingPath } from "../../lib/trainings";
 import { pill, toneBar, whyIcons } from "./TrainingSections";
 import { card, muted } from "./ui";
 
@@ -50,6 +52,15 @@ export default function TrainingCategories({ items }: { items: Items }) {
                 ))}
                 {c.type && <span className={`${pill} border-primary/50 text-ink`}>{c.type}</span>}
               </div>
+              {c.course?.slug && (
+                <Link
+                  href={trainingPath(c.course.slug)}
+                  aria-label={`See the course: ${c.course.title}`}
+                  className="mt-4 self-start text-[14px] font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  See the course →
+                </Link>
+              )}
             </li>
           );
         })}

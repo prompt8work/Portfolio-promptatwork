@@ -147,6 +147,7 @@ export default defineType({
               }),
               defineField({ name: "icon", type: "string", options: iconOptions }),
               defineField({ name: "tone", type: "string", options: tones, initialValue: "green" }),
+              defineField({ name: "course", title: "Course to link", type: "reference", to: [{ type: "workshop" }], weak: true }),
             ],
             preview: { select: { title: "title", subtitle: "type" } },
           }),
@@ -190,6 +191,25 @@ export default defineType({
         ],
       }),
       defineField({ name: "note", type: "string", description: "Centred line under the cards" }),
+    ]),
+
+    section("customTraining", "Trainings as per requirement", [
+      strings("forWho", "For", "e.g. Institutions, SMEs"),
+      strings("areas", "Areas", "e.g. FDE, AI Engineering, AI-DLC"),
+      defineField({
+        name: "steps",
+        type: "array",
+        of: [
+          defineArrayMember({
+            type: "object",
+            name: "customStep",
+            fields: [defineField({ name: "title", type: "string", validation: (r) => r.required() }), defineField({ name: "text", type: "text", rows: 2 })],
+            preview: { select: { title: "title", subtitle: "text" } },
+          }),
+        ],
+      }),
+      defineField({ name: "showMethod", title: "Show the training method", type: "boolean", description: "The hands-on / theory split from Site settings", initialValue: true }),
+      ctaField("cta", "Button"),
     ]),
 
     section("offerings", "Offerings (workshops / solutions)", [

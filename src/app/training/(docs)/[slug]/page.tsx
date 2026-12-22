@@ -15,6 +15,7 @@ import TestimonialQuote from "../../../../components/testimonials/TestimonialQuo
 import RelatedContent from "../../../../components/ai-lab/RelatedContent";
 import BatchCard from "../../../../components/training/BatchCard";
 import TrainingHero from "../../../../components/training/TrainingHero";
+import MethodSplit from "../../../../components/training/MethodSplit";
 import CourseResources, { CourseVersions } from "../../../../components/training/CourseResources";
 import { ModuleGroups, ProgramFormats, ProgramTimelines, SessionFormat } from "../../../../components/training/CourseOutline";
 import JsonLd from "../../../../components/JsonLd";
@@ -157,6 +158,15 @@ async function WorkshopPage({ t, settings }: { t: Training; settings: SiteSettin
 
           {t.sessionFormat && <SessionFormat format={t.sessionFormat} />}
           {t.programs?.length ? <ProgramFormats programs={t.programs} /> : null}
+
+          {settings.trainingMethod?.handsOn != null && (
+            <Reveal>
+              <section className="flex flex-col gap-4">
+                <BlockLabel id="method">How it&apos;s taught</BlockLabel>
+                <MethodSplit method={settings.trainingMethod} />
+              </section>
+            </Reveal>
+          )}
 
           {/* Module outlines are the workshop's "Module groups" in Sanity. Until then the note below shows. */}
           <Reveal>

@@ -1,7 +1,9 @@
 import { CodeXml, FileText, GraduationCap, ShieldCheck, Target } from "lucide-react";
 import Reveal from "../motion/Reveal";
+import MethodSplit from "../training/MethodSplit";
+import type { SiteSettings } from "../../lib/content-types";
 import type { PortfolioProfile, Tone, WhyIcon } from "../../lib/portfolio";
-import { card, eyebrow, muted, tag } from "./ui";
+import { card, CtaButton, eyebrow, muted, tag } from "./ui";
 
 // Sections only the training profile fills (Studio fields heroStats,
 // trainingCategories, toolGroups and formats). Each renders only when its
@@ -115,6 +117,72 @@ export function ToolGroupList({ tools }: { tools: NonNullable<PortfolioProfile["
           </ul>
         </Reveal>
       ))}
+    </div>
+  );
+}
+
+/**
+ * Trainings as per requirement: who it's for, the areas,
+ * the practice / theory split and the button on the left; how it runs
+ * (numbered steps) on the right.
+ */
+export function CustomTrainingPanel({
+  custom,
+  method,
+}: {
+  custom: NonNullable<PortfolioProfile["customTraining"]>;
+  method?: SiteSettings["trainingMethod"];
+}) {
+  const steps = custom.steps ?? [];
+  return (
+    <div className="grid gap-5 lg:grid-cols-2">
+      <Reveal className={`${card} flex flex-col gap-6 p-6 md:p-7`}>
+        {!!custom.forWho?.length && (
+          <div>
+            <h3 className={eyebrow}>For</h3>
+            <ul className="mt-2.5 flex flex-wrap gap-2">
+              {custom.forWho.map((w) => (
+                <li key={w} className="rounded-full bg-secondary/15 px-3 py-1 text-sm font-semibold text-ink">
+                  {w}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {!!custom.areas?.length && (
+          <div>
+            <h3 className={eyebrow}>Areas</h3>
+            <ul className="mt-2.5 flex flex-wrap gap-2">
+              {custom.areas.map((a, i) => (
+                <li key={a} className={`${tag} ${i === custom.areas!.length - 1 && /anything|else|more/i.test(a) ? "border-dashed" : ""}`}>
+                  {a}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {custom.showMethod !== false && <MethodSplit method={method} />}
+        {custom.cta?.label && (
+          <div className="mt-auto">
+            <CtaButton cta={custom.cta} />
+          </div>
+        )}
+      </Reveal>
+      <Reveal>
+        {!!steps.length && (
+          <ol className={`${card} grid h-full content-start gap-6 p-6 md:p-7`}>
+            {steps.map((st, i) => (
+              <li key={st._key} className="grid grid-cols-[auto_1fr] gap-x-4">
+                <span className="font-mono text-xs leading-6 text-primary">{String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <h3 className="text-[16px] font-semibold text-ink">{st.title}</h3>
+                  {st.text && <p className={`mt-1 text-[15px] ${muted}`}>{st.text}</p>}
+                </div>
+              </li>
+            ))}
+          </ol>
+        )}
+      </Reveal>
     </div>
   );
 }
