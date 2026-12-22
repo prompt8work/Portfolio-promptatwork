@@ -8,6 +8,7 @@ import TrainingCategories from "./TrainingCategories";
 import { CustomTrainingPanel, FormatsLadder, StatsStrip, ToolGroupList, whyIcons } from "./TrainingSections";
 import type { SiteSettings } from "../../lib/content-types";
 import InstituteCarousel from "../training/InstituteCarousel";
+import CollaborationCount from "../training/CollaborationCount";
 import {
   Band,
   CtaButton,
@@ -41,7 +42,9 @@ const nodeTone = {
   output: "border-secondary/55 bg-secondary/[0.07]",
 };
 
-function Hero({ p, personName }: { p: PortfolioProfile; personName: string }) {
+function Hero({ p, personName, showLogos }: { p: PortfolioProfile; personName: string; showLogos: boolean }) {
+  // Collaborator logos are off sitewide until the collaborators page exists.
+  const logos = showLogos ? p.heroLogos : undefined;
   // Frame follows the photo: portrait and square photos get a narrower
   // card so faces aren't cropped; landscape ones fill the column at 4:3.
   const ratio = p.heroImage.height / p.heroImage.width;
@@ -85,14 +88,14 @@ function Hero({ p, personName }: { p: PortfolioProfile; personName: string }) {
             ))}
           </ul>
         )}
-        {(!!p.heroLogos?.length || !!p.heroChips?.length) && (
+        {(!!logos?.length || !!p.heroChips?.length) && (
           <div className="mt-[30px]">
             {p.heroStripLabel && (
               <p className={`mb-3 text-[13px] ${faint}`}>{p.heroStripLabel}</p>
             )}
             <div className="flex flex-wrap gap-3">
-              {p.heroLogos?.length
-                ? p.heroLogos.map((l) => (
+              {logos?.length
+                ? logos.map((l) => (
                     <div
                       key={l.url}
                       className="grid h-16 place-items-center rounded-[14px] border border-line bg-white px-[18px] py-2.5"
@@ -296,8 +299,11 @@ export default function PortfolioProfileView({
   personName,
   segmentFilters = false,
   trainingMethod,
+  collab,
 }: {
   p: PortfolioProfile;
+  /** From Site settings: the collaborations count, and whether names and logos may show. */
+  collab?: { count?: SiteSettings["collaborations"]; show?: boolean };
   /** From Site settings: the hands-on / theory split. */
   trainingMethod?: SiteSettings["trainingMethod"];
   /** Training profiles: filter courses by segment and Code / No-code. */
@@ -511,12 +517,14 @@ export default function PortfolioProfileView({
     );
   }
 
-  if (p.institutes?.items?.length) {
+  // Names and logos only when Site settings turns them on; otherwise the count.
+  const showInstitutes = !!collab?.show && !!p.institutes?.items?.length;
+  if (p.institutes && (showInstitutes || collab?.count?.value)) {
     add(
       p.institutes.anchorId ?? "institutes",
       <>
         <SectionHead {...p.institutes} />
-        <InstituteCarousel items={p.institutes.items} />
+        {showInstitutes ? <InstituteCarousel items={p.institutes.items!} /> : <CollaborationCount count={collab?.count} />}
       </>,
     );
   }
@@ -756,7 +764,7 @@ export default function PortfolioProfileView({
   let stripe = 0;
   return (
     <>
-      <Hero p={p} personName={personName} />
+      <Hero p={p} personName={personName} showLogos={!!collab?.show} />
       {!!p.heroStats?.length && <StatsStrip stats={p.heroStats} />}
       {sections.map((s) => {
         const alt = !s.plain && stripe++ % 2 === 0;

@@ -2,7 +2,7 @@ import { CodeXml, FileText, GraduationCap, ShieldCheck, Target } from "lucide-re
 import Reveal from "../motion/Reveal";
 import MethodSplit from "../training/MethodSplit";
 import type { SiteSettings } from "../../lib/content-types";
-import type { PortfolioProfile, Tone, WhyIcon } from "../../lib/portfolio";
+import { statValue, type PortfolioProfile, type Tone, type WhyIcon } from "../../lib/portfolio";
 import { card, CtaButton, eyebrow, muted, tag } from "./ui";
 
 // Sections only the training profile fills (Studio fields heroStats,
@@ -39,7 +39,7 @@ export function StatsStrip({ stats }: { stats: NonNullable<PortfolioProfile["her
               i === stats.length - 1 && stats.length % 2 === 1 ? "col-span-2 lg:col-span-1" : ""
             }`}
           >
-            <span className="text-[clamp(26px,3vw,34px)] leading-none font-extrabold tracking-tight text-ink">{s.value}</span>
+            <span className="text-[clamp(26px,3vw,34px)] leading-none font-extrabold tracking-tight text-ink">{statValue(s)}</span>
             <span className={`text-[13.5px] ${muted}`}>{s.label}</span>
           </li>
         ))}

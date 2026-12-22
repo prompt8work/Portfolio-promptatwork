@@ -10,6 +10,7 @@ import { StaggerGrid, StaggerItem } from "../../components/motion/StaggerGrid";
 import CourseCard, { type CourseCardData } from "../../components/training/CourseCard";
 import TrainingGrid from "../../components/training/TrainingGrid";
 import InstituteCarousel from "../../components/training/InstituteCarousel";
+import CollaborationCount from "../../components/training/CollaborationCount";
 import AiToolsSection from "../../components/training/AiToolsSection";
 import TeamsBand from "../../components/training/TeamsBand";
 import { client } from "../../sanity/lib/client";
@@ -102,7 +103,12 @@ export default async function TrainingPage() {
                     </h2>
                     {institutesBlock?.text && <p className={lead}>{institutesBlock.text}</p>}
                   </div>
-                  <InstituteCarousel items={institutes} />
+                  {/* Collaborator names and logos stay hidden until Site settings turns them on. */}
+                  {settings.showCollaboratorLogos ? (
+                    <InstituteCarousel items={institutes} />
+                  ) : (
+                    <CollaborationCount count={settings.collaborations} />
+                  )}
                 </section>
 
                 <AiToolsSection tools={settings.aiTools} block={getBlock(page, "ai-tools")} />

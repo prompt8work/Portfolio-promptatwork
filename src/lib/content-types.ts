@@ -38,6 +38,10 @@ export type SiteSettings = {
   aiTools: AiToolGroup[];
   /** Practice vs theory split, shown on course pages and the training profile. */
   trainingMethod?: { title?: string; handsOn?: number; theory?: number; text?: string };
+  /** Shown instead of collaborator names and logos. */
+  collaborations?: { value?: string; label?: string; segments?: string[] };
+  /** Off (default): institute logos and names are hidden everywhere. */
+  showCollaboratorLogos?: boolean;
 };
 
 export type HomePage = {

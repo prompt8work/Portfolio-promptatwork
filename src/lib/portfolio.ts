@@ -65,7 +65,7 @@ export type PortfolioProfile = {
   profileRole?: string;
   profileTags?: string[];
   profileCtas?: Cta[];
-  heroStats?: { _key: string; value: string; label: string }[];
+  heroStats?: { _key: string; value: string; label: string; sinceYear?: number }[];
   trainingCategories?: SectionHead & {
     items?: {
       _key: string;
@@ -188,4 +188,11 @@ export async function getPortfolioSlugs(): Promise<string[]> {
 
 export async function getPortfolioSettings(): Promise<PortfolioSettings | null> {
   return client.fetch(portfolioSettingsQuery);
+}
+
+/** A stat's value, with {years} replaced by the years since `sinceYear` (e.g. 2010 → 16 in 2026). */
+export function statValue(s: { value: string; sinceYear?: number }, now = new Date()) {
+  if (!s.sinceYear) return s.value;
+  const years = String(now.getFullYear() - s.sinceYear);
+  return s.value.includes("{years}") ? s.value.replaceAll("{years}", years) : `${years}+`;
 }

@@ -63,7 +63,7 @@ export default async function PortfolioProfilePage({ params }: { params: Promise
     ? {
         ...profile,
         offerings: { ...profile.offerings, items: courses.map((t) => trainingToOffering(t, enquire)) },
-        institutes: { ...profile.institutes, items: institutes.map((it) => ({ _key: it.name, ...it })) },
+        institutes: { ...profile.institutes, items: site.showCollaboratorLogos ? institutes.map((it) => ({ _key: it.name, ...it })) : [] },
       }
     : profile;
 
@@ -91,6 +91,7 @@ export default async function PortfolioProfilePage({ params }: { params: Promise
           personName={site.personName}
           segmentFilters={trainingProfiles.has(slug)}
           trainingMethod={site.trainingMethod}
+          collab={{ count: site.collaborations, show: site.showCollaboratorLogos }}
         />
       </main>
       <SiteFooter />

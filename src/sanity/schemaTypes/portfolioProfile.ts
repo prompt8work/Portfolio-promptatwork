@@ -120,8 +120,20 @@ export default defineType({
           type: "object",
           name: "heroStat",
           fields: [
-            defineField({ name: "value", type: "string", description: "e.g. 500+", validation: (r) => r.required() }),
+            defineField({
+              name: "value",
+              type: "string",
+              description: 'e.g. 1,000+. With a start year, write {years} where the number goes, e.g. "{years}+ yrs".',
+              validation: (r) => r.required(),
+            }),
             defineField({ name: "label", type: "string", validation: (r) => r.required() }),
+            defineField({
+              name: "sinceYear",
+              title: "Counting from year",
+              type: "number",
+              description: "Optional. {years} in the value becomes this year minus this one, so it updates itself every January.",
+              validation: (r) => r.min(1950).max(2100),
+            }),
           ],
           preview: { select: { title: "value", subtitle: "label" } },
         }),

@@ -50,8 +50,19 @@ const PROFILE_ID = "portfolio-ai-enablement-officer";
 // 22 Dec 2026: the "Build once, sell many" course no longer names its tool stack, slug included.
 const retiredDrafts = ["workshop-headless-web-apps-with-sanity"];
 const SITE_ID = "site-settings";
+const HOME_ID = "home-page";
+// Home page "AI Training for Teams" path: no collaborator names, learners 1,000+.
+const homeTrainingProof = "1,000+ learners trained, at institutes, companies and schools.";
 
 // Shared by every course page and this profile (Site settings → Training method).
+// 22 Dec 2026: collaborator names and logos are hidden everywhere (documents
+// kept for a future collaborators page); the count shows instead.
+const collaborations = {
+  value: "6+",
+  label: "collaborations across corporates, colleges and schools",
+  segments: ["Corporates", "Colleges", "Schools"],
+};
+
 const trainingMethod = {
   title: "Practice-first, every session",
   handsOn: 70,
@@ -84,10 +95,11 @@ const profileFields = {
 
   // 5.2 stats strip
   heroStats: keyed("st", [
-    { value: "500+", label: "learners trained" },
+    { value: "1,000+", label: "learners trained" },
     { value: "3", label: "segments: corporates, colleges, schools" },
     { value: "25+", label: "AI tools taught hands-on" },
-    { value: "Since 2010", label: "teaching and curriculum design" },
+    // {years} = current year − 2010, worked out when the page renders.
+    { value: "{years}+ yrs", sinceYear: 2010, label: "teaching and curriculum design, since 2010" },
     { value: "10+ yrs", label: "in engineering" },
   ]),
 
@@ -173,7 +185,7 @@ const profileFields = {
     items: keyed("tp", [
       {
         kind: "Organisation-wide AI enablement",
-        title: "Brand Concepts: AI training for every department",
+        title: "A corporate client: AI training for every department",
         description:
           "Department-wise AI training for nearly all staff, technical and non-technical: MIS, sales, pre-sales, post-sales, marketing, accounts and HR. Each department kept its own prompt library, plus AI bots for daily tasks.",
         tags: ["Claude", "Prompt libraries", "Department tracks", "Bots"],
@@ -181,7 +193,7 @@ const profileFields = {
       },
       {
         kind: "6-day AI enablement programme · Sep 2026",
-        title: "Corporate client via Bignalytics",
+        title: "A corporate client: AI in every team's daily tools",
         description:
           "Basic and advanced prompt engineering, then AI in each team's daily tools. Teams: MIS, Design, Accounts, Sales, Pre-sales and Administration. Client name kept confidential.",
         tags: ["Prompt engineering", "Google Workspace", "Claude", "Microsoft 365"],
@@ -242,14 +254,14 @@ const profileFields = {
         major: true,
         highlights: [
           "Run AI, GenAI, AI-DLC, no-code and low-code trainings for corporates, colleges and schools.",
-          "Teach agents, RAG and MCP to institute cohorts, including Boston Institute of Analytics.",
+          "Teach agents, RAG and MCP to institute cohorts.",
           "Design programmes from 1-hour talks to 10-month courses, with handbooks, Colab labs and capstones.",
         ],
       },
       {
         _key: "ro3",
         role: "Corporate AI training",
-        company: "Brand Concepts and other companies",
+        company: "Corporate clients",
         period: "TODO: Niharika to add dates",
         major: true,
         highlights: [
@@ -288,7 +300,7 @@ const profileFields = {
     intro: "Every session draws on AI systems I have designed and shipped, not just tools I have read about.",
     items: keyed("wm", [
       { icon: "code", title: "Engineer first", description: "10+ years in engineering. I teach agents, RAG, AI-DLC and headless web apps from systems I have built." },
-      { icon: "graduation", title: "Teaching since 2010", description: "Started at NIIT; 500+ learners since, across companies, institutes and classrooms." },
+      { icon: "graduation", title: "Teaching since 2010", description: "Started at NIIT; 1,000+ learners since, across companies, institutes and classrooms." },
       { icon: "document", title: "Every level, one coach", description: "School students, college cohorts, business staff and engineers, each at the right depth." },
       { icon: "shield", title: "Responsible by default", description: "Approved tools, data-handling rules and usage guidelines in every programme. Certified ScrumMaster." },
     ]),
@@ -525,6 +537,7 @@ async function main() {
     ...newCourses.map((c) => `workshop-${c.slug}`),
     "institute-brand-concepts",
     SITE_ID,
+    HOME_ID,
     ...retiredDrafts,
   ];
   const all = ids.flatMap((id) => [id, `drafts.${id}`]);
@@ -579,6 +592,18 @@ async function main() {
     else console.log(`create  ${doc._id}`);
     tx.createOrReplace(doc);
   }
+  {
+    const draftId = `drafts.${HOME_ID}`;
+    if (!byId.has(draftId)) {
+      const pub = byId.get(HOME_ID);
+      if (!pub) throw new Error(`${HOME_ID} not found`);
+      const { _rev: r, ...rest } = pub;
+      void r;
+      tx.createIfNotExists({ ...rest, _id: draftId });
+    }
+    tx.patch(draftId, (p) => p.set({ 'paths[_key=="d3"].proof': homeTrainingProof }));
+    console.log(`patch   ${draftId}  paths[d3].proof`);
+  }
   for (const id of retiredDrafts) {
     if (byId.has(id)) throw new Error(`${id} is published; unpublish it in Studio first`);
     if (byId.has(`drafts.${id}`)) {
@@ -596,7 +621,7 @@ async function main() {
       void r;
       tx.createIfNotExists({ ...rest, _id: draftId });
     }
-    tx.patch(draftId, (p) => p.set({ trainingMethod }));
+    tx.patch(draftId, (p) => p.set({ trainingMethod, collaborations, showCollaboratorLogos: false }));
     console.log(`patch   ${draftId}  trainingMethod=${trainingMethod.handsOn}/${trainingMethod.theory}`);
   }
   console.log(`create  ${brandConcepts._id}`);

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 import type { CircuitHero } from "../../lib/content-types";
+import { getInstitutes, getSiteSettings } from "../../lib/content";
 import { brand } from "../../lib/navigation";
 import SearchButton from "../nav/SearchButton";
 import HeroCircuit from "./HeroCircuit";
@@ -51,8 +52,19 @@ function Ctas({ circuit, className }: { circuit: CircuitHero; className: string 
   );
 }
 
-function Proof({ circuit, phone = false }: { circuit: CircuitHero; phone?: boolean }) {
-  const names = circuit.proofNames?.filter(Boolean) ?? [];
+async function Proof({ circuit, phone = false }: { circuit: CircuitHero; phone?: boolean }) {
+  // Collaborator names (anything matching an institute document) stay saved
+  // in Sanity but show only when Site settings allows them; if that leaves
+  // nothing, the segments (or the count) stand in. Other names (tools) stay.
+  const all = circuit.proofNames?.filter(Boolean) ?? [];
+  const [settings, institutes] = await Promise.all([getSiteSettings(), getInstitutes()]);
+  const isCollaborator = (n: string) => institutes.some((i) => i.name.toLowerCase() === n.toLowerCase());
+  const count = settings.collaborations;
+  let names = settings.showCollaboratorLogos ? all : all.filter((n) => !isCollaborator(n));
+  if (all.length && !names.length) {
+    // "Cohorts and team training for: Corporates · Colleges · Schools"
+    names = count?.segments?.length ? count.segments : count?.value ? [`${count.value} collaborations`] : [];
+  }
   const link = circuit.proofLink?.href && circuit.proofLink.label ? circuit.proofLink : null;
   if (!circuit.proofLabel || (!names.length && !link)) return null;
   const label = <span className="font-mono text-[11px] tracking-[0.05em] uppercase text-muted">{circuit.proofLabel}</span>;
