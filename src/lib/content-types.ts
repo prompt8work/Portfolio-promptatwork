@@ -95,6 +95,8 @@ export type CircuitHero = {
   stageLabels?: string[];
   proofLabel?: string;
   proofNames?: string[];
+  /** Client or collaborator names: hidden while collaborator names are switched off. */
+  proofAreClients?: boolean;
   proofLink?: { label?: string; href?: string };
   cardTitle?: string;
   cardKicker?: string;

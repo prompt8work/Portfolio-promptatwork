@@ -28,7 +28,14 @@ export const toneBar: Record<Tone, string> = {
 export const pill = "rounded-full border border-outline-variant px-2.5 py-0.5 text-xs font-medium text-muted";
 
 /** One row of numbers directly under the hero: 5 across on desktop, 2 on phones. */
-export function StatsStrip({ stats }: { stats: NonNullable<PortfolioProfile["heroStats"]> }) {
+export function StatsStrip({
+  stats,
+  collaborations,
+}: {
+  stats: NonNullable<PortfolioProfile["heroStats"]>;
+  /** Site settings' collaborations count, for {collaborations} in a value. */
+  collaborations?: string;
+}) {
   return (
     <div id="stats" className="mx-auto max-w-[1200px] scroll-mt-20 px-4 pb-12 md:px-8">
       <ul className="grid grid-cols-2 gap-y-7 border-y border-line py-7 lg:grid-cols-5 lg:divide-x lg:divide-line">
@@ -39,7 +46,7 @@ export function StatsStrip({ stats }: { stats: NonNullable<PortfolioProfile["her
               i === stats.length - 1 && stats.length % 2 === 1 ? "col-span-2 lg:col-span-1" : ""
             }`}
           >
-            <span className="text-[clamp(26px,3vw,34px)] leading-none font-extrabold tracking-tight text-ink">{statValue(s)}</span>
+            <span className="text-[clamp(26px,3vw,34px)] leading-none font-extrabold tracking-tight text-ink">{statValue(s, { collaborations })}</span>
             <span className={`text-[13.5px] ${muted}`}>{s.label}</span>
           </li>
         ))}

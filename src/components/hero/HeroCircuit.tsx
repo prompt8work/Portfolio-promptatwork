@@ -103,7 +103,7 @@ export default function HeroCircuit({ id, labels, word }: { id: string; labels: 
         />
       ))}
 
-      <text className="ch-word" x="106" y="538" stroke={url("ink")} mask={url("sweep")}>
+      <text className="ch-word" x="106" y="522" stroke={url("ink")} mask={url("sweep")}>
         <tspan className="ch-w1">{word[0]}</tspan>
         <tspan className="ch-w2">{word[1]}</tspan>
       </text>

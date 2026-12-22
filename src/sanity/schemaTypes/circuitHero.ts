@@ -75,6 +75,13 @@ export default defineType({
     defineField({ name: "proofLabel", type: "string", fieldset: "proof", description: 'e.g. "TRUSTED BY TEAMS AT"' }),
     defineField({ name: "proofNames", type: "array", of: [{ type: "string" }], fieldset: "proof" }),
     defineField({
+      name: "proofAreClients",
+      title: "These names are clients or collaborators",
+      type: "boolean",
+      fieldset: "proof",
+      description: "Hidden while Site settings → Show collaborator names and logos is off. Leave unticked for tool names.",
+    }),
+    defineField({
       name: "proofLink",
       title: "Proof link (instead of names)",
       type: "object",

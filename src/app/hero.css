@@ -343,6 +343,8 @@
 /* --- Desktop hero ------------------------------------------------------- */
 .ch-hero {
   position: relative;
+  /* Lets the circuit's word line up with the text column (cqw below). */
+  container-type: inline-size;
   height: 860px;
   overflow: hidden;
   background: var(--hero-bg);
@@ -783,4 +785,15 @@ a.ch-step:hover {
   .ch-rsec-eyebrow {
     display: none;
   }
+}
+
+/* Desktop: the page's word starts on the same left edge as the headline and
+   buttons (--ch-text-x in .ch-hero-wrap, rebuilt here from the hero width,
+   since the word lives in the circuit SVG drawn at x 106), at a size in
+   proportion to the 44–54px headline. */
+.ch-hero .ch-word {
+  font-size: 68px;
+  stroke-dasharray: 520;
+  stroke-dashoffset: 520;
+  transform: translateX(calc(max(136px, (100cqw - 1216px) / 2) - 106px));
 }

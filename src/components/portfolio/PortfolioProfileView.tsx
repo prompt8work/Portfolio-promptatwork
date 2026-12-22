@@ -765,7 +765,7 @@ export default function PortfolioProfileView({
   return (
     <>
       <Hero p={p} personName={personName} showLogos={!!collab?.show} />
-      {!!p.heroStats?.length && <StatsStrip stats={p.heroStats} />}
+      {!!p.heroStats?.length && <StatsStrip stats={p.heroStats} collaborations={collab?.count?.value} />}
       {sections.map((s) => {
         const alt = !s.plain && stripe++ % 2 === 0;
         return (

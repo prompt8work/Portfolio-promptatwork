@@ -51,6 +51,13 @@ const PROFILE_ID = "portfolio-ai-enablement-officer";
 const retiredDrafts = ["workshop-headless-web-apps-with-sanity"];
 const SITE_ID = "site-settings";
 const HOME_ID = "home-page";
+// Heroes whose proof line lists clients: ticked so the names stay hidden.
+const clientProofPages = ["home-page", "page-portfolio", "page-training"];
+// Hero words that need more than a capital first letter (the code capitalises the rest).
+const heroWordFixes: Record<string, { wordLead: string; wordAccent: string }> = {
+  "home-page": { wordLead: "Prompt", wordAccent: "AtWork" },
+  "page-ai-lab": { wordLead: "AI ", wordAccent: "Lab" },
+};
 // Home page "AI Training for Teams" path: no collaborator names, learners 1,000+.
 const homeTrainingProof = "1,000+ learners trained, at institutes, companies and schools.";
 
@@ -58,7 +65,7 @@ const homeTrainingProof = "1,000+ learners trained, at institutes, companies and
 // 22 Dec 2026: collaborator names and logos are hidden everywhere (documents
 // kept for a future collaborators page); the count shows instead.
 const collaborations = {
-  value: "6+",
+  value: "5+",
   label: "collaborations across corporates, colleges and schools",
   segments: ["Corporates", "Colleges", "Schools"],
 };
@@ -96,7 +103,8 @@ const profileFields = {
   // 5.2 stats strip
   heroStats: keyed("st", [
     { value: "1,000+", label: "learners trained" },
-    { value: "3", label: "segments: corporates, colleges, schools" },
+    // Filled from Site settings → Collaborations count, so it matches the collaborations card.
+    { value: "{collaborations}", label: "collaborations across corporates, colleges and schools" },
     { value: "25+", label: "AI tools taught hands-on" },
     // {years} = current year − 2010, worked out when the page renders.
     { value: "{years}+ yrs", sinceYear: 2010, label: "teaching and curriculum design, since 2010" },
@@ -538,6 +546,8 @@ async function main() {
     "institute-brand-concepts",
     SITE_ID,
     HOME_ID,
+    ...clientProofPages,
+    ...Object.keys(heroWordFixes),
     ...retiredDrafts,
   ];
   const all = ids.flatMap((id) => [id, `drafts.${id}`]);
@@ -603,6 +613,30 @@ async function main() {
     }
     tx.patch(draftId, (p) => p.set({ 'paths[_key=="d3"].proof': homeTrainingProof }));
     console.log(`patch   ${draftId}  paths[d3].proof`);
+  }
+  for (const id of clientProofPages) {
+    const draftId = `drafts.${id}`;
+    if (!byId.has(draftId)) {
+      const pub = byId.get(id);
+      if (!pub) throw new Error(`${id} not found`);
+      const { _rev: r, ...rest } = pub;
+      void r;
+      tx.createIfNotExists({ ...rest, _id: draftId });
+    }
+    tx.patch(draftId, (p) => p.set({ "circuit.proofAreClients": true }));
+    console.log(`patch   ${draftId}  circuit.proofAreClients=true`);
+  }
+  for (const [id, w] of Object.entries(heroWordFixes)) {
+    const draftId = `drafts.${id}`;
+    if (!byId.has(draftId)) {
+      const pub = byId.get(id);
+      if (!pub) throw new Error(`${id} not found`);
+      const { _rev: r, ...rest } = pub;
+      void r;
+      tx.createIfNotExists({ ...rest, _id: draftId });
+    }
+    tx.patch(draftId, (p) => p.set({ "circuit.wordLead": w.wordLead, "circuit.wordAccent": w.wordAccent }));
+    console.log(`patch   ${draftId}  word=${w.wordLead}${w.wordAccent}`);
   }
   for (const id of retiredDrafts) {
     if (byId.has(id)) throw new Error(`${id} is published; unpublish it in Studio first`);

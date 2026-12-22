@@ -53,18 +53,13 @@ function Ctas({ circuit, className }: { circuit: CircuitHero; className: string 
 }
 
 async function Proof({ circuit, phone = false }: { circuit: CircuitHero; phone?: boolean }) {
-  // Collaborator names (anything matching an institute document) stay saved
-  // in Sanity but show only when Site settings allows them; if that leaves
-  // nothing, the segments (or the count) stand in. Other names (tools) stay.
+  // The hero brands the person, not clients: names matching an institute
+  // document (kept in Sanity for a future collaborators page) show only when
+  // Site settings allows them. If none are left, the proof line is dropped.
   const all = circuit.proofNames?.filter(Boolean) ?? [];
   const [settings, institutes] = await Promise.all([getSiteSettings(), getInstitutes()]);
   const isCollaborator = (n: string) => institutes.some((i) => i.name.toLowerCase() === n.toLowerCase());
-  const count = settings.collaborations;
-  let names = settings.showCollaboratorLogos ? all : all.filter((n) => !isCollaborator(n));
-  if (all.length && !names.length) {
-    // "Cohorts and team training for: Corporates · Colleges · Schools"
-    names = count?.segments?.length ? count.segments : count?.value ? [`${count.value} collaborations`] : [];
-  }
+  const names = settings.showCollaboratorLogos ? all : circuit.proofAreClients ? [] : all.filter((n) => !isCollaborator(n));
   const link = circuit.proofLink?.href && circuit.proofLink.label ? circuit.proofLink : null;
   if (!circuit.proofLabel || (!names.length && !link)) return null;
   const label = <span className="font-mono text-[11px] tracking-[0.05em] uppercase text-muted">{circuit.proofLabel}</span>;
@@ -158,7 +153,9 @@ export default function PageHero({
   person: HeroPerson;
   card?: ReactNode;
 }) {
-  const word: [string, string] = [circuit.wordLead ?? "", circuit.wordAccent ?? ""];
+  // The page's word always starts with a capital: "Courses.", "Blog.".
+  const lead = circuit.wordLead ?? "";
+  const word: [string, string] = [lead.charAt(0).toUpperCase() + lead.slice(1), circuit.wordAccent ?? ""];
   const labels = circuit.stageLabels?.length === 5 ? circuit.stageLabels : ["", "", "", "", ""];
 
   return (

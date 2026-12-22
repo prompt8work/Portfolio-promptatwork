@@ -190,9 +190,17 @@ export async function getPortfolioSettings(): Promise<PortfolioSettings | null> 
   return client.fetch(portfolioSettingsQuery);
 }
 
-/** A stat's value, with {years} replaced by the years since `sinceYear` (e.g. 2010 → 16 in 2026). */
-export function statValue(s: { value: string; sinceYear?: number }, now = new Date()) {
-  if (!s.sinceYear) return s.value;
-  const years = String(now.getFullYear() - s.sinceYear);
-  return s.value.includes("{years}") ? s.value.replaceAll("{years}", years) : `${years}+`;
+/**
+ * A stat's value with its tokens filled in: {years} = years since
+ * `sinceYear` (2010 → 16 in 2026), {collaborations} = Site settings'
+ * collaborations count, so the stats strip and the collaborations card
+ * always agree.
+ */
+export function statValue(s: { value: string; sinceYear?: number }, ctx: { collaborations?: string } = {}, now = new Date()) {
+  let v = s.value;
+  if (s.sinceYear) {
+    const years = String(now.getFullYear() - s.sinceYear);
+    v = v.includes("{years}") ? v.replaceAll("{years}", years) : `${years}+`;
+  }
+  return v.replaceAll("{collaborations}", ctx.collaborations ?? "");
 }

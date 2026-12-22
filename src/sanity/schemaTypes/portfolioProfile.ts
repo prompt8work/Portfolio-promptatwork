@@ -123,7 +123,7 @@ export default defineType({
             defineField({
               name: "value",
               type: "string",
-              description: 'e.g. 1,000+. With a start year, write {years} where the number goes, e.g. "{years}+ yrs".',
+              description: 'e.g. 1,000+. Tokens: {years} (with a start year below), {collaborations} (Site settings → Collaborations count).',
               validation: (r) => r.required(),
             }),
             defineField({ name: "label", type: "string", validation: (r) => r.required() }),
